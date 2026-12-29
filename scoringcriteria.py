@@ -1,3 +1,5 @@
+import scoreChart as sc
+
 class ScoringCriteria:
     
     SalesandBusinessDevelopmentCriteria = {
@@ -179,3 +181,15 @@ class ScoringCriteria:
     @staticmethod
     def calculateTotalScore(SBDScore, PWScore, CEScore, BOScore, DGScore):
            totalScore = (SBDScore / 12)*.25 + (PWScore / 12)*.25 + (CEScore / 12)*.20 + (BOScore / 12)*.1 + (DGScore / 12)*.2
+           return totalScore
+
+
+
+# show chart for scores -------
+
+    @staticmethod
+    def showChart(bdScore, pwScore, dgScore, boScore):
+        sc.scoreChart(bdScore, pwScore, dgScore, boScore)
+
+# show chart for scores -------
+    
