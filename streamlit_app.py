@@ -1,39 +1,28 @@
-import streamlit as st
 import json
 import AgenticResponder
+import streamlit as st
+from scoringcriteria import ScoringCriteria
 
-# Set page config
-st.set_page_config(page_title="Form -> submit -> ai -> pdf", page_icon=":guardsman:", layout="centered")
 
-RatingQuestions = [
-    "how do you feel about...",
-    "why do you ...",
-    "Look how easy it is to add quesitons!"
-]
+#browser tab title, icon, layout
+st.set_page_config(
+    page_title = "DBLSPC AI Readiness Quick Check",
+    page_icon = "🤖",
+    layout = "wide"
+)
 
-WrittenQuestions = [
-    "Write to me about XYZ",
-]
+#header with logo and title
+col1, col2 = st.columns([1, 4], gap="small")
+with col1:
+  st.image(
+  "images/dblspclogo.png",
+  width=300,
+  )
+with col2:
+  st.title("- DBLSPC AI Readiness Quick Check")
 
-with st.form("my_form"):
-    st.write("Inside the form")
-    RatingEntries = [
-                    st.radio( x, ["1", "2", "3","4"],
-                        horizontal=True,
-                        index=None
-                ) for x in RatingQuestions]
-    
-    WrittenEntries = [st.text_area(x) for x in WrittenQuestions]
-    
+# subheader with description
+st.subheader("""
+Evaluate your organization's AI readiness through a guided assessment covering key areas of AI adoption. Based on your responses, receive tailored recommendations to help your business identify opportunities, address gaps, and take the next steps toward successfully integrating AI.
+             """)
 
-    # Every form must have a submit button.
-    submitted = st.form_submit_button("Submit")
-    if submitted:
-        if any(x is None for x in RatingEntries):
-            st.warning(f"something is none!!!!!!!! (we can also specify which)")
-        else:
-            FormResult = json.dumps( 
-                dict(zip(RatingEntries,RatingQuestions)) |
-                dict(zip(WrittenEntries,WrittenQuestions)))
-            st.success( AgenticResponder.GenerateTemplate(JsonFormResponse=FormResult))
-    
