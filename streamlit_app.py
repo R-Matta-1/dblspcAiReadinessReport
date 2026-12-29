@@ -3,6 +3,11 @@ import AgenticResponder
 import streamlit as st
 from scoringcriteria import ScoringCriteria
 
+#Functions
+#Submit Function
+def submitFunction():
+    st.session_state.profilequestionssubmitted = True
+
 
 #browser tab title, icon, layout
 st.set_page_config(
@@ -107,8 +112,9 @@ if not st.session_state.profilequestionssubmitted:
     )
     with PFColSubmit:
         st.space(11)
-        if st.button("Submit Profile Questions", type = "primary", width=700):
-            st.session_state.profilequestionssubmitted = True
+        if st.button("Submit Profile Questions", type = "primary", width=700, on_click=submitFunction):
+            pass
+            
       
 
     PFQuestions = [PF1, PF2, PF3, PF4, PF5]
@@ -130,3 +136,5 @@ with st.container(border = True, width=635):
    DGCheckbox = st.checkbox("Data and Governance", value=False, key = "DGCheckbox")
 
 """
+
+
