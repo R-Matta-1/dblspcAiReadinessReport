@@ -1,5 +1,6 @@
 import streamlit as st
 import json
+import AgenticResponder
 
 # Set page config
 st.set_page_config(page_title="Form -> submit -> ai -> pdf", page_icon=":guardsman:", layout="centered")
@@ -20,7 +21,6 @@ with st.form("my_form"):
                     st.radio( x, ["1", "2", "3","4"],
                         horizontal=True,
                         index=None
-                    
                 ) for x in RatingQuestions]
     
     WrittenEntries = [st.text_area(x) for x in WrittenQuestions]
@@ -32,5 +32,8 @@ with st.form("my_form"):
         if any(x is None for x in RatingEntries):
             st.warning(f"something is none!!!!!!!!")
         else:
-            st.success( json.encoder( zip(RatingEntries,RatingQuestions)))
+            FormResult = json.dumps( 
+                dict(zip(RatingEntries,RatingQuestions)) |
+                dict(zip(WrittenEntries,WrittenQuestions)))
+            st.success( AgenticResponder.finger(input=FormResult))
     
