@@ -42,5 +42,6 @@ class Form:
         self.BiggestGoal = BiggestGoal
         self.TimeFrame = TimeFrame
         self.areas = areas
+        self.finalVerdict = finalVerdict
 
 

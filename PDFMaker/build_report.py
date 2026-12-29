@@ -71,26 +71,17 @@ areas = [
         )
     ),
 
-    DefiningClasses.Area(
-        name="Profile",
-        score=0,
-        AIstatement=(
-            "Your organization has a reasonable foundation for AI "
-            "implementation. With targeted improvements to existing "
-            "infrastructure and staff familiarity, adoption could be "
-            "expanded across multiple departments."
-        )
-    )
 ]
 
 # Test Form
 form = DefiningClasses.Form(
-    report_date="December 29, 2026",
+    report_date="December qqqq29, 2026",
     client_name="Example Company",
     Industry="Technology",
     NumEmployees=500,
     BiggestGoal="Expand AI capabilities",
     TimeFrame="Next 12 months",
+    finalVerdict="Positive",
     areas=areas
 )
 
@@ -106,7 +97,7 @@ def Generate_html_report(form: DefiningClasses.Form):
         report_date=form.report_date,
         areas=form.areas,
         overall_statement="Your organization demonstrates...",
-        recommendations="Consider beginning with..."
+        finalVerdict=form.finalVerdict
     )
     return html
 
