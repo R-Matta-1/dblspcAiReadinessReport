@@ -73,7 +73,7 @@ areas = [
 
     DefiningClasses.Area(
         name="Profile",
-        score=70,
+        score=0,
         AIstatement=(
             "Your organization has a reasonable foundation for AI "
             "implementation. With targeted improvements to existing "
@@ -83,22 +83,35 @@ areas = [
     )
 ]
 
-
-env = Environment(
-    loader=FileSystemLoader("PDFMaker/Assets")
-)
-
-template = env.get_template("Template.html")
-
-html = template.render(
-    client_name="Example Company",
+# Test Form
+form = DefiningClasses.Form(
     report_date="December 29, 2026",
-    areas=areas,
-    overall_statement="Your organization demonstrates...",
-    recommendations="Consider beginning with..."
+    client_name="Example Company",
+    Industry="Technology",
+    NumEmployees=500,
+    BiggestGoal="Expand AI capabilities",
+    TimeFrame="Next 12 months",
+    areas=areas
 )
 
+def Generate_html_report(form: DefiningClasses.Form):
+    env = Environment(
+      loader=FileSystemLoader("PDFMaker/Assets")
+    )
 
+    template = env.get_template("Template.html")    
+
+    html = template.render(
+        client_name=form.client_name,
+        report_date=form.report_date,
+        areas=form.areas,
+        overall_statement="Your organization demonstrates...",
+        recommendations="Consider beginning with..."
+    )
+    return html
+
+with open("example.html", "w", encoding="utf-8") as file:
+    file.write(Generate_html_report(form))
 
 
 def RenderToPDF():

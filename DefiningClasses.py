@@ -6,7 +6,6 @@ class AreaType(Enum):
     ClientExperience = "Client Experience"
     BackOffice = "Back Office"
     DataAndGovernance = "Data And Governance"
-    Profile = "Profile"
 
 class Area:
     def __init__(
@@ -14,12 +13,34 @@ class Area:
         name: str,
         score: int = 0,
         AIstatement: str = "",
-        questions: list | None = None
+        questions: dict | None = None
     ):
         self.name = name
         self.score = score
         self.AIstatement = AIstatement
         self.questions = questions or []
 
+
+
+class Form:
+    def __init__(
+        self,
+        report_date: str,
+        client_name: str,
+        Industry: str,
+        NumEmployees: int,
+        BiggestGoal:str,
+        TimeFrame: str,
+        finalVerdict: str,
+        areas: list[Area],
+        
+    ):
+        self.report_date = report_date
+        self.client_name = client_name
+        self.Industry = Industry
+        self.NumEmployees = NumEmployees
+        self.BiggestGoal = BiggestGoal
+        self.TimeFrame = TimeFrame
+        self.areas = areas
 
 
