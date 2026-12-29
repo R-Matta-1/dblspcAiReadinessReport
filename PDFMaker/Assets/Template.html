@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Readiness Report</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        color: #252525;
+        max-width: 800px;
+        margin: 40px auto;
+        line-height: 1.6;
+      }
+
+      header {
+        border-bottom: 3px solid #263b55;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+      }
+
+      h1 {
+        color: #263b55;
+      }
+      h2 {
+        color: #263b55;
+        font-size: 20px;
+      }
+
+      .area {
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      .score {
+        font-size: 24px;
+        font-weight: bold;
+        color: #263b55;
+      }
+
+      .ai-statement {
+        background: #f3f5f7;
+        padding: 15px;
+        border-left: 3px solid #263b55;
+        margin-top: 15px;
+      }
+
+      .notes {
+        min-height: 60px;
+        border-bottom: 1px solid #ddd;
+        margin-top: 15px;
+      }
+
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid #ddd;
+        padding-top: 15px;
+        color: #777;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>AI Readiness Report</h1>
+      <p>Prepared for: {{ client_name }}</p>
+      <p>Date: {{ report_date }}</p>
+    </header>
+
+    <section>
+      <h2>Assessment Overview</h2>
+      <p>
+        Thank you for completing the AI Readiness Quick Check. This report
+        provides an overview of your organization's current position and
+        opportunities for improvement.
+      </p>
+
+      <!-- OPEN SPACE FOR OVERALL ASSESSMENT -->
+      <div class="ai-statement">{{ overall_statement }}</div>
+    </section>
+
+    <h2>Assessment Results</h2>
+
+    {% for area in areas %}
+    <div class="area">
+      <h2>{{ area.name }}</h2>
+
+      <div class="score">Score: {{ area.score }}</div>
+
+      <div class="ai-statement">
+        <strong>Assessment:</strong>
+        <p>{{ area.AIstatement }}</p>
+      </div>
+
+      <!-- OPEN SPACE FOR ADDITIONAL NOTES -->
+      {% if area.notes %}
+      <p><strong>Additional Observations</strong></p>
+      <p>{{ area.notes }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <section>
+      <h2>Recommendations & Next Steps</h2>
+
+      {{ recommendations }}
+    </section>
+
+    <footer>AI Readiness Quick Check | Confidential Client Report</footer>
+  </body>
+</html>
