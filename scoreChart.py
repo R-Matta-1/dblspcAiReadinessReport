@@ -1,6 +1,5 @@
 import pandas as pd
 import streamlit as st
-from scoringcriteria import ScoringCriteria as SC
 
 
 
