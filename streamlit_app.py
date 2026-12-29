@@ -12,7 +12,7 @@ RatingQuestions = [
 ]
 
 WrittenQuestions = [
-    "Write to me about XYZ"
+    "Write to me about XYZ",
 ]
 
 with st.form("my_form"):
@@ -30,10 +30,10 @@ with st.form("my_form"):
     submitted = st.form_submit_button("Submit")
     if submitted:
         if any(x is None for x in RatingEntries):
-            st.warning(f"something is none!!!!!!!!")
+            st.warning(f"something is none!!!!!!!! (we can also specify which)")
         else:
             FormResult = json.dumps( 
                 dict(zip(RatingEntries,RatingQuestions)) |
                 dict(zip(WrittenEntries,WrittenQuestions)))
-            st.success( AgenticResponder.finger(input=FormResult))
+            st.success( AgenticResponder.GenerateTemplate(JsonFormResponse=FormResult))
     

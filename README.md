@@ -68,3 +68,10 @@ Stretch goal
 Adaptive follow-up questions: the AI asks two or three clarifying questions about the
 business's weakest areas before it writes the report, then folds the answers into its
 recommendations. The cohort can expand from there with dblspc.
+
+# Less Official TODO (personal)
+
+- make pdf template. (and learn how to use it in python) (Don't worry, I can figure it out cuz I'm the G.O.A.T.)
+- figure out how to give the user a PDF in Streamlit
+- agentic V RAG decision.
+- integrate the AI model
