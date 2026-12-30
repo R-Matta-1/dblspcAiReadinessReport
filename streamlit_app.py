@@ -1,8 +1,9 @@
 import json
-import AgenticResponder
+#import AgenticResponder
 import streamlit as st
 from scoringcriteria import ScoringCriteria
-
+from DefiningClasses import Form
+from datetime import date
 class App:
     #initializes app
     def __init__(self):
@@ -13,13 +14,15 @@ class App:
         )
         self.createHeader()
         self.createCompanyProfileSection()
+        self.createAreasOfFocus()
 
     #Submit Function
     def submitFunction(self):
-        self.profileQuestions = [self.PF1, self.PF2, self.PF3, self.PF4, self.PF5]
-        st.session_state.profilequestionssubmitted = True
+        if(self.companyname and self.PF1 and self.PF2 and self.PF3 and self.PF4 and self.PF5):
+            #ProfileData = Form(date.today(), self.companyname, self.PF1, self.PF2, self.PF4, )
+            st.session_state.profilequestionssubmitted = True
 
-
+   # def
 
     #Header with logo and title
     def createHeader(self):
@@ -27,14 +30,14 @@ class App:
         with HeaderImage:
             st.image(
             "images/dblspclogo.png",
-            width=300,
+            width=250,
             )
         with HeaderText:
             st.title("- AI Readiness Quick Check")
 
         # subheader with description
         st.markdown("""
-        ### Evaluate your organization's AI readiness through a guided assessment covering key areas of AI adoption. Based on your responses, receive tailored recommendations to help your business identify opportunities, address gaps, and take the next steps toward successfully integrating AI.
+        ##### Evaluate your organization's AI readiness through a guided assessment covering key areas of AI adoption. Based on your responses, receive tailored recommendations to help your business identify opportunities, address gaps, and take the next steps toward successfully integrating AI.
         """)
 
 
@@ -61,6 +64,7 @@ class App:
                     "Home Services",
                     "Other"
                 ],
+                key = "PF1",
                 placeholder="Select answer...",
                 index = None
                 )
@@ -75,7 +79,8 @@ class App:
                     "100+ employees",
                 ],
                 placeholder="Select answer...",
-                index = None
+                index = None,
+                key = "PF2"
                 )
 
             PFCol3, PFCol4 = st.columns([1, 1], gap = "xsmall")
@@ -90,7 +95,8 @@ class App:
                         "Other"
                     ],
                     placeholder="Select answer...",
-                    index = None
+                    index = None,
+                    key = "PF3"
                 )
             with PFCol4:
                 self.PF4 = st.selectbox(
@@ -103,9 +109,11 @@ class App:
                         "Not sure yet"
                     ],
                     placeholder="Select answer...",
-                    index = None
+                    index = None,
+                    key = "PF4"
+                    
                 )
-            PFCol5, PFColSubmit = st.columns([1, 1], gap = "xsmall")
+            PFCol5, PFColCompanyName = st.columns([1, 1], gap = "xsmall")
             with PFCol5:
                 self.PF5 = st.selectbox(
                 "When do you want to act?",
@@ -116,34 +124,36 @@ class App:
                 ],
                 index = None,
                 placeholder = "Select answer...",
-                width = "stretch"
+                width = "stretch",
+                key = "PF5"
             )
-            with PFColSubmit:
-                st.space(11)
-                if st.button("Submit Profile Questions", type = "primary", width=700, on_click=self.submitFunction):
-                    pass
+            with PFColCompanyName:
+                self.companyname = st.text_input("Enter company name", placeholder="Type Answer...")
+            st.space(11)
+            if st.button("Submit Profile Questions", type = "primary", on_click=self.submitFunction):
+                pass
                     
             
 
-        PFQuestions = [self.PF1, self.PF2, self.PF3, self.PF4, self.PF5]
-        progress = sum(1 for answer in PFQuestions if answer is not None) / len(PFQuestions)
+            PFQuestions = [self.PF1, self.PF2, self.PF3, self.PF4, self.PF5]
+            progress = sum(1 for answer in PFQuestions if answer is not None) / len(PFQuestions)
 
-        progressBar.progress(progress, text = "Profile Questions are " + str(int(progress*100)) + "% complete")
-
-
-
-
-# Areas of Focus
-"""
-st.subheader("Select Areas of Focus")
-with st.container(border = True, width=635):
-   SBDCheckbox = st.checkbox("Sales and Business Development", value=False, key = "SBDCheckbox")
-   PWCheckbox = st.checkbox("Production and Workflow", value=False, key = "PWCheckbox")
-   CECheckbox = st.checkbox("Client Experience", value=False, key = "CECheckbox")
-   BOCheckbox = st.checkbox("Back Office", value=False, key = "BOCheckbox")
-   DGCheckbox = st.checkbox("Data and Governance", value=False, key = "DGCheckbox")
-
-"""
+            progressBar.progress(progress, text = "Profile Questions are " + str(int(progress*100)) + "% complete")
+    
+    def createAreasOfFocus(self):
+        if "areasoffocussubmitted" not in st.session_state:
+            st.session_state.areasoffocus = False
+        if not st.session_state.areasoffocus and st.session_state.profilequestionssubmitted:
+            st.subheader("Select Areas of Focus")
+            with st.container(border = True, width=600):
+                self.SBDCheckbox = st.checkbox("Sales and Business Development", value=False, key = "SBDCheckbox")
+                self.PWCheckbox = st.checkbox("Production and Workflow", value=False, key = "PWCheckbox")
+                self.CECheckbox = st.checkbox("Client Experience", value=False, key = "CECheckbox")
+                self.BOCheckbox = st.checkbox("Back Office", value=False, key = "BOCheckbox")
+                self.DGCheckbox = st.checkbox("Data and Governance", value=False, key = "DGCheckbox")
+            if st.button("Done", type = "primary", on_click=self.submitFunction):
+                pass
+                    
 
 
 app = App()
