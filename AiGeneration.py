@@ -1,7 +1,6 @@
 import DefiningClasses
-from AiTools import GetCompanyInfo
-
-    
+import langchain
+from langchain import OpenAI
 
 
 
@@ -31,11 +30,5 @@ def AiInsightGeneration(form : DefiningClasses.Form = None, name: str = "", inst
 # Define the agent name and instructions for what it should do with the form data
 # My agent will take all the information from the previous agents and summarize them.
 
-consultant_agent = AiInsightGeneration(
-    name =  "Ai Consultant Agent",
-    instructions = """
-    You are an AI consultant agent that takes in info with different details about a clients company
-    You are to summarize each of the areas provided by previous agents and break each section up into paragraphs.
-    """,
-    model = "gpt-4"
-)
+                     
+

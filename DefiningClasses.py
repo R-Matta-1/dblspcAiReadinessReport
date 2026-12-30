@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class AreaType(Enum):
     BDAndSales = "Buisness Development & Sales"
     ProductionWorkflow = "Production and Workflow"
@@ -14,12 +15,18 @@ class Area:
         score: int = 0,
         AIstatement: str = "",
         AIquickWin: str = "",
-        questions: dict | None = None
+        questions: dict | None = None,
+        strengths: list[str] | None = None,
+        weaknesses: list[str] | None = None,
+        reasoning: str = ""
     ):
         self.name = name
         self.score = score
         self.AIstatement = AIstatement
         self.questions = questions or {}
+        self.strengths = strengths or []
+        self.weaknesses = weaknesses or []
+        self.reasoning = reasoning
         self.AIquickWin = AIquickWin
 
 
