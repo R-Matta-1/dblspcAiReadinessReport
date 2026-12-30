@@ -35,7 +35,8 @@ class Form(BaseModel):
     AIquickWin: str = "" # 
     Industry: str
     NumEmployees: int
-    QuickWins: list[str]
+    QuickWins: list[str] = []
+    BiggestGoal: str
     TimeFrame: str
     finalVerdict: str
     areas: list[Area]

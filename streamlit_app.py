@@ -54,8 +54,8 @@ class App:
             else:
                 questions = ScoringCriteria.DataAndGovernanceQuestions
             questionsDict = dict.fromkeys(questions, None)
-            st.session_state.chosenAreas.append(
-            Area(name=area, questions=questionsDict)
+            st.session_state.chosenAreaObjects.append(
+            Area(name=area.value, questions=questionsDict)
             )
 
     def submitFocus(self):
@@ -71,10 +71,10 @@ class App:
                 client_name = st.session_state.companyProfileData["companyname"],
                 Industry = st.session_state.companyProfileData["PF1"],
                 NumEmployees=st.session_state.companyProfileData["PF2"],
-                QuickWins=st.session_state.companyProfileData["PF3"],
+                BiggestGoal=st.session_state.companyProfileData["PF4"],
                 TimeFrame=st.session_state.companyProfileData["PF4"],
                 ClientInfoFromWebsite=None,
-                finalVerdict=None,
+                finalVerdict="",
                 areas=st.session_state.chosenAreas,
                 website_url = st.session_state.companyProfileData["websiteurl"]
                 )
@@ -84,9 +84,9 @@ class App:
                 client_name = st.session_state.companyProfileData["companyname"],
                 Industry = st.session_state.companyProfileData["PF1"],
                 NumEmployees=st.session_state.companyProfileData["PF2"],
-                QuickWins=st.session_state.companyProfileData["PF4"],
+                BiggestGoal=st.session_state.companyProfileData["PF4"],
                 TimeFrame=st.session_state.companyProfileData["PF5"],
-                finalVerdict=None,
+                finalVerdict="",
                 areas=st.session_state.chosenAreas,
                 websiteurl = None
             )
