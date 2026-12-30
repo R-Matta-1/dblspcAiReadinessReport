@@ -2,6 +2,9 @@
 from bs4 import BeautifulSoup
 import requests
 import langchain
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 def GetCompanyPage(WebsiteURL:str):
     try:
@@ -19,7 +22,14 @@ def GetCompanyPage(WebsiteURL:str):
             raise Exception(f"Failed to fetch website, status code: {response.status_code}")
     except Exception as e:
         return {"error": str(e)}
+
+
+def GetCompanyInfo(WebsiteURL:str):
+    Context = GetCompanyPage(WebsiteURL)
+        
     
+    
+    return 
     
     
 print(GetCompanyInfo("https://dblspc.com"))
