@@ -186,10 +186,7 @@ class ScoringCriteria:
 
 
 # show chart for scores -------
-
-    @staticmethod
     def showChart(bdScore, pwScore, dgScore, boScore):
         sc.scoreChart(bdScore, pwScore, dgScore, boScore)
-
 # show chart for scores -------
     
