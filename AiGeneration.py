@@ -4,17 +4,11 @@ from pydantic import BaseModel, Field
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.language_models import BaseChatModel
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.output_parsers import StrOutputParser
+from langchain.tools import tool
+from langchain.chat_models import init_chat_model
 
 import DefiningClasses
-
-
-class ClientExperienceOutput(BaseModel):
-    AIstatement: str = Field(description="AI readiness summary for Client Experience.")
-    AIquickWin: str = Field(description="Realistic, achievable 30-day quick win with human review.")
-    strengths: list[str] = Field(description="1-2 strengths of the area.")
-    weaknesses: list[str] = Field(description="1-2 weaknesses of the area.")
-    reasoning: str = Field(description="Explanation grounded in score and responses.")
-
 
 def build_chat_model(provider: Optional[str] = None, model: Optional[str] = None) -> BaseChatModel:
     choice = (provider or os.getenv("LLM_PROVIDER", "gemini")).lower().strip()
@@ -58,23 +52,15 @@ def AiInsightGeneration(
         "model": model,
     }
 
+# client experience agent 
 
-client_experience = ChatPromptTemplate.from_messages([
-    ("system", """
-You are an expert AI consultant evaluating a business's Client Experience readiness.
-
-- What good looks like: clients get timely answers and updates without chasing one specific person, and the business hears what clients think.
-- Exploring: shared inbox/phone line and a simple response standard first; quick win is AI-drafted reply templates for common questions.
-- Experimenting: automated status updates at key milestones (human-reviewed) plus a short post-job feedback request.
-- Scaling: AI-written report summaries, smart routing, and feedback trend reviews.
-- Watch for: customer-facing AI chat before basics are solid. No pricing or invented vendor names.
-"""),
-    ("human", """
-Score: {score}
-Questionnaire responses: {questions}
-"""),
-])
-
+# client experience output
+class ClientExperienceOutput(BaseModel):
+    AIstatement: str = Field(description="AI readiness summary for Client Experience.")
+    AIquickWin: str = Field(description="Realistic, achievable 30-day quick win with human review.")
+    strengths: list[str] = Field(description="1-2 strengths of the area.")
+    weaknesses: list[str] = Field(description="1-2 weaknesses of the area.")
+    reasoning: str = Field(description="Explanation grounded in score and responses.")
 
 def run_client_experience_agent(
     form: DefiningClasses.Form,
@@ -86,9 +72,28 @@ def run_client_experience_agent(
     )
     if area is None:
         return None
+    #client experience prompt template
+    client_experience = ChatPromptTemplate.from_template(
+        """
+        You are an expert AI consultant evaluating a business's Client Experience readiness.
 
-    chain = client_experience | (llm or build_chat_model()).with_structured_output(ClientExperienceOutput)
+        - What good looks like: clients get timely answers and updates without chasing one specific person, and the business hears what clients think.
+        - Exploring: shared inbox/phone line and a simple response standard first; quick win is AI-drafted reply templates for common questions.
+        - Experimenting: automated status updates at key milestones (human-reviewed) plus a short post-job feedback request.
+        - Scaling: AI-written report summaries, smart routing, and feedback trend reviews.
+        - Watch for: customer-facing AI chat before basics are solid. No pricing or invented vendor names.
+
+        You will utilize this {info} to determine the business's Client Experience readiness score.
+        """
+    )
+    
+    #client experience agent chain
+    chain = client_experience | (llm or build_chat_model()).with_structured_output(ClientExperienceOutput) | parser
+    #client experience agent chain invocation
     result: ClientExperienceOutput = chain.invoke({
+        # maybe we can put score and questions into a string named context, and put it in a dictionary called info?
+        # so when we call the chain.invoke, we can pass in {"info": context} instead of vairables score and questions separately?
+        # - marlee
         "score": getattr(area, "score", 0),
         "questions": getattr(area, "questions", getattr(area, "__dict__", {})),
     })
