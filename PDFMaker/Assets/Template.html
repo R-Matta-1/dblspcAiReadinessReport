@@ -1,184 +1,94 @@
-{#- Fallbacks for values the Python script doesn't pass -#} {%- set company_name
-= company_name | default("dblspc") -%} {%- set logo_url = logo_url | default("")
--%}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>AI Readiness Assessment: {{ client_name }}</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;600&display=swap"
-    />
     <style>
-      /* Design tokens, sampled from the site screenshot */
-      :root {
-        --navy: #271b3d;
-        --violet: #3d2a6a;
-        --coral: #f2ad7c;
-        --pink: #ea516b;
-        --purple: #8b4aa8;
-        --mist: #f5f5f5;
-        --ink: #1c1428;
-      }
-      /* No page margin, so the color band can reach the paper edge */
+      /* xhtml2pdf: literal colors (no var()), tables for layout, sizes in pt */
       @page {
         size: letter;
-        margin: 0;
-      }
-      * {
-        box-sizing: border-box;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        margin: 36pt;
       }
       body {
-        margin: 0;
-        font-family: Lexend, "Segoe UI", Helvetica, Arial, sans-serif;
-        font-weight: 300;
+        font-family: Helvetica;
         font-size: 10pt;
-        line-height: 1.45;
-        color: var(--ink);
-        background: var(--mist);
+        line-height: 1.4;
+        color: #1c1428;
       }
-      .page {
-        max-width: 8.5in;
-        margin: 0 auto;
+      td {
+        padding: 0;
+        vertical-align: middle;
       }
-      h1,
-      h2,
-      h3,
-      strong {
-        font-weight: 600;
+      h1 {
+        font-size: 22pt;
+        color: #ffffff;
+        margin: 0;
+      }
+      h3 {
+        font-size: 11.5pt;
         margin: 0;
       }
       p {
         margin: 0;
       }
-
-      /* Letterhead: white bar like the site's nav */
-      .letterhead {
-        width: 100%;
-        border-collapse: collapse;
-        background: #fff;
+      .pink {
+        color: #ea516b;
       }
-      .letterhead td {
-        padding: 12px 0.6in;
-        vertical-align: middle;
-      }
-      .logo {
-        height: 24px;
-        max-width: 130px;
-        margin-right: 8px;
-        vertical-align: middle;
-      }
-      .dot {
-        color: var(--pink);
-      }
-      .date {
-        text-align: right;
-        font-size: 8.5pt;
-      }
-
-      /* Hero band: title plus the final verdict */
       .hero {
-        padding: 0.35in 0.6in;
-        color: #fff;
-        background: var(--navy);
-        background: linear-gradient(110deg, var(--navy), var(--violet));
-      }
-      h1 {
-        font-size: 22pt;
-        line-height: 1.15;
-      }
-      .accent {
-        color: var(--pink);
-      }
-      .client {
-        margin: 4px 0 18px;
+        background-color: #312351;
+        color: #ffffff;
+        padding: 18pt 20pt;
       }
       .verdict {
-        display: inline-block;
-        padding: 6px 16px;
-        margin-bottom: 8px;
-        border-radius: 6px;
-        font-size: 11pt;
-        font-weight: 500;
-        background: var(--pink);
-        background: linear-gradient(90deg, var(--pink), var(--purple));
+        font-size: 12pt;
+        color: #f2ad7c;
+        margin-top: 12pt;
+        margin-bottom: 4pt;
       }
-
-      /* Areas: gray sheet, one ruled row each */
-      .areas {
-        padding: 0.1in 0.6in;
-      }
-      section {
-        padding: 14px 0;
-        border-top: 1px solid #d9d6de;
-        break-inside: avoid;
-      }
-      section:first-child {
-        border-top: 0;
-      }
-      h3 {
-        font-size: 11.5pt;
+      .area {
+        border-bottom: 0.75pt solid #d9d6de;
+        padding: 9pt 0;
       }
       .score {
-        float: right;
-        color: var(--purple);
-      }
-      .track {
-        height: 6px;
-        margin: 6px 0 8px;
-        border-radius: 3px;
-        background: #e4e1e8;
-      }
-      .fill {
-        height: 6px;
-        border-radius: 3px;
-        background: var(--pink);
-        background: linear-gradient(
-          90deg,
-          var(--coral),
-          var(--pink),
-          var(--purple)
-        );
+        text-align: right;
+        color: #8b4aa8;
+        font-size: 11.5pt;
       }
     </style>
   </head>
   <body>
-    <div class="page">
-      <table class="letterhead">
+    <table width="100%">
+      <tr>
+        <td><img src="PDFMaker/Assets/logo.svg" height="30" /></td>
+        <td align="right">{{ report_date }}</td>
+      </tr>
+    </table>
+    <p>&nbsp;</p>
+
+    <table width="100%">
+      <tr>
+        <td class="hero">
+          <h1>AI <span class="pink">readiness</span> assessment</h1>
+          <p>Prepared for {{ client_name }}</p>
+          <p class="verdict"><b>Final verdict: </b></p>
+          <p>{{ finalVerdict }}</p>
+        </td>
+      </tr>
+    </table>
+    <div><img src="{{ bar_uri() }}" width="720" height="7" /></div>
+
+    {% for area in areas %}
+    <div class="area">
+      <table width="100%">
         <tr>
-          <td>
-            <strong
-              ><img src="PDFMaker/Assets/logo.svg" height="30px" />
-            </strong>
-          </td>
-          <td class="date">{{ report_date }}</td>
+          <td width="80%"><h3>{{ area.name }}</h3></td>
+          <td width="20%" class="score"><b>{{ area.score }}/100</b></td>
         </tr>
       </table>
-
-      <div class="hero">
-        <h1>AI <span class="accent">readiness</span> assessment</h1>
-        <p class="client">Prepared for {{ client_name }}</p>
-        <div class="verdict">Final verdict: {{ finalVerdict }}</div>
-        <p>{{ overall_statement }}</p>
-      </div>
-
-      <div class="areas">
-        {% for area in areas %}
-        <section>
-          <h3>
-            {{ area.name }} <span class="score">{{ area.score }}/100</span>
-          </h3>
-          <div class="track">
-            <div class="fill" style="width: {{ area.score }}%"></div>
-          </div>
-          <p>{{ area.AIstatement }}</p>
-          <strong>Initial Recommendation:</strong> {{ area.AIquickWin }}
-        </section>
-        {% endfor %}
-      </div>
+      <div><img src="{{ bar_uri(area.score) }}" width="720" height="7" /></div>
+      <p>{{ area.AIstatement }}</p>
+      <p><b>Initial Recommendation:</b> {{ area.AIquickWin }}</p>
     </div>
+    {% endfor %}
   </body>
 </html>

@@ -49,12 +49,12 @@ class Form:
 
 
 
-# Test data for testing
+# Test data for testing, you can import this to test agents or reports
 
 
 test_form = Form(
     report_date="December 29, 2026",
-    client_name="Northstar Manufacturing LLC",
+    client_name="Something Manufacturing LLC",
     Industry="Manufacturing",
     NumEmployees=42,
     BiggestGoal="Improve operational efficiency and reduce administrative overhead.",

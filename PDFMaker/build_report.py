@@ -8,6 +8,10 @@ import subprocess
 import sys
 import tempfile
 import DefiningClasses
+import xhtml2pdf.pisa as pisa
+from PDFMaker.Assets.gradients import bar_uri
+
+# inside Generate_html_report, after creating env
 
 #DefiningClasses.Area
 #DefiningClasses.AreaType
@@ -20,6 +24,7 @@ def Generate_html_report(form: DefiningClasses.Form):
     env = Environment(
       loader=FileSystemLoader("PDFMaker/Assets")
     )
+    env.globals["bar_uri"] = bar_uri   # lets the template call bar_uri(score)
 
     template = env.get_template("Template.html")    
 
@@ -27,17 +32,16 @@ def Generate_html_report(form: DefiningClasses.Form):
         client_name=form.client_name,
         report_date=form.report_date,
         areas=form.areas,
-        overall_statement="Your organization demonstrates...",
         finalVerdict=form.finalVerdict
     )
     return html
 
-with open("example.html", "w", encoding="utf-8") as file:
-    file.write(Generate_html_report(DefiningClasses.test_form))
+
+def RenderToPDF(html):
+    with open("output.pdf", "wb") as pdf_file:
+        pisa.CreatePDF(html, dest=pdf_file)
 
 
-def RenderToPDF():
-    ...
 
     
     
