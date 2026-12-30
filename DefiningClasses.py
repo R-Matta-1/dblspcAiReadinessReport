@@ -36,9 +36,10 @@ class Form:
         self,
         report_date: str,
         client_name: str,
+        website_url: "WebsiteURL",
         Industry: str,
         NumEmployees: int,
-        BiggestGoal:str,
+        QuickWins:str,
         TimeFrame: str,
         finalVerdict: str,
         areas: list[Area],
@@ -46,9 +47,10 @@ class Form:
     ):
         self.report_date = report_date
         self.client_name = client_name
+        self.website_url = website_url
         self.Industry = Industry
         self.NumEmployees = NumEmployees
-        self.BiggestGoal = BiggestGoal
+        self.QuickWins = QuickWins
         self.TimeFrame = TimeFrame
         self.areas = areas
         self.finalVerdict = finalVerdict
@@ -62,9 +64,10 @@ class Form:
 test_form = Form(
     report_date="December 29, 2026",
     client_name="Something Manufacturing LLC",
+    website_url="https://www.example.com",
     Industry="Manufacturing",
     NumEmployees=42,
-    BiggestGoal="Improve operational efficiency and reduce administrative overhead.",
+    QuickWins="Improve operational efficiency and reduce administrative overhead.",
     TimeFrame="6 months",
     finalVerdict=(
         "Northstar Manufacturing has a strong foundation for AI adoption, "
