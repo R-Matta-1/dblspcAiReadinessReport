@@ -37,6 +37,7 @@ class Form:
         report_date: str,
         client_name: str,
         website_url: "WebsiteURL",
+        ClientInfoFromWebsite: str,
         Industry: str,
         NumEmployees: int,
         QuickWins:str,
@@ -54,6 +55,7 @@ class Form:
         self.TimeFrame = TimeFrame
         self.areas = areas
         self.finalVerdict = finalVerdict
+        self.ClientInfoFromWebsite = ClientInfoFromWebsite
 
 
 
@@ -65,6 +67,7 @@ test_form = Form(
     report_date="December 29, 2026",
     client_name="Something Manufacturing LLC",
     website_url="https://www.example.com",
+    ClientInfoFromWebsite="Sample client info from website",
     Industry="Manufacturing",
     NumEmployees=42,
     QuickWins="Improve operational efficiency and reduce administrative overhead.",
