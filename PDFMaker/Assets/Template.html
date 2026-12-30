@@ -54,6 +54,25 @@
         color: #8b4aa8;
         font-size: 11.5pt;
       }
+      .win-item {
+        background-color: #f3eff9;
+        border-left: 3pt solid #f7647d;
+        padding: 3pt 4pt;
+        margin-bottom: 4pt;
+        color: #331a69;
+      }
+
+      .win-number {
+        background-color: #f7647d;
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 11pt;
+        width: 22pt;
+        height: 22pt;
+        text-align: center;
+        line-height: 22pt;
+        margin-right: 12pt;
+      }
     </style>
   </head>
   <body>
@@ -69,12 +88,18 @@
       <tr>
         <td class="hero">
           <h1>AI <span class="pink">Readiness</span> Assessment</h1>
-          <p>Prepared for  <b></b>{{ client_name }}</b></p>
+          <p>Prepared for <b>{{ client_name }}</b></p>
 
-          <p class="verdict"><b>Final verdict: </b></p> 
+          <p class="verdict"><b>Final verdict: </b></p>
           <p>{{ finalVerdict }}</p>
+
           <p class="verdict"><b>Biggest AI Opportunity: </b></p>
-          <p>{{ QuickWins }}</p>
+          {% for Win in QuickWins %}
+          <li class="win-item">
+            <span class="win-number">{{ loop.index }}</span>
+            <span style="line-height: 1.5">{{ Win }}</span>
+          </li>
+          {% endfor %}
         </td>
       </tr>
     </table>
@@ -90,7 +115,6 @@
       </table>
       <div><img src="{{ bar_uri(area.score) }}" width="720" height="7" /></div>
       <p>{{ area.AIstatement }}</p>
-      <p><b>Initial Recommendation:</b> {{ area.AIquickWin }}</p>
     </div>
     {% endfor %}
   </body>

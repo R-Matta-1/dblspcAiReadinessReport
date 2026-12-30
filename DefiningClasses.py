@@ -11,7 +11,7 @@ class AreaType(Enum):
 
 
 class Area(BaseModel):
-    name: AreaType
+    name: str
     score: int = 0
     AIstatement: str = "" # 2-3 sentences
     questions: dict | None = None # {Question: Awnser }
