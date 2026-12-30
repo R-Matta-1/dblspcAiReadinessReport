@@ -32,12 +32,39 @@ class App:
             }
             st.session_state.profilequestionssubmitted = True
 
+    def createAreas(self):
+        checkboxes = [st.session_state.SBDCheckbox, st.session_state.PWCheckbox, st.session_state.CECheckbox,
+                      st.session_state.BOCheckbox, st.session_state.DGCheckbox]
+        focusAreas = [AreaType.BDAndSales, AreaType.ProductionWorkflow, AreaType.ClientExperience, AreaType.BackOffice, AreaType.DataAndGovernance]
+        st.session_state.chosenAreas = []
+        for i in range(len(focusAreas)):
+            if checkboxes[i]:
+                 st.session_state.chosenAreas.append(focusAreas[i])
+        
+        st.session_state.chosenAreaObjects = []
+        for area in st.session_state.chosenAreas:
+            if area is AreaType.BDAndSales:
+                questions = ScoringCriteria.SalesandBusinessDevelopmentQuestions
+            elif area is AreaType.ProductionWorkflow:
+                questions = ScoringCriteria.ProductionAndWorkflowQuestions
+            elif area is AreaType.ClientExperience:
+                questions = ScoringCriteria.ClientExperienceQuestions
+            elif area is AreaType.BackOffice:
+                questions = ScoringCriteria.BackOfficeQuestions
+            else:
+                questions = ScoringCriteria.DataAndGovernanceQuestions
+            questionsDict = dict.fromkeys(questions, None)
+            st.session_state.chosenAreas.append(
+            Area(name=area, questions=questionsDict)
+            )
+
     def submitFocus(self):
         checkboxes = [st.session_state.SBDCheckbox, st.session_state.PWCheckbox, st.session_state.CECheckbox,
                       st.session_state.BOCheckbox, st.session_state.DGCheckbox]
 
         focuscompletion = (sum(1 for checkbox in checkboxes if checkbox)) 
         if focuscompletion >= 3:
+            self.createAreas()
             if st.session_state.companyProfileData["websiteurl"]:
                 st.session_state.companyProfileForm = Form(
                 report_date = str(date.today()),
@@ -65,21 +92,7 @@ class App:
             )
             st.session_state.areasoffocussubmitted = True
     
-    def createAreas():
-        checkboxes = [st.session_state.SBDCheckbox, st.session_state.PWCheckbox, st.session_state.CECheckbox,
-                      st.session_state.BOCheckbox, st.session_state.DGCheckbox]
-        focusAreas = [AreaType.BDAndSales, AreaType.ProductionWorkflow, AreaType.ClientExperience, AreaType.BackOffice, AreaType.DataAndGovernance]
-        st.session_state.chosenAreas = []
-        for i in range(len(focusAreas)):
-            if checkboxes[i]:
-                 st.session_state.chosenAreas.append(focusAreas[i])
-        
-        st.session_state.chosenAreaObjects = []
-        for area in st.session_state.chosenAreas:
-            
-            st.session_state.chosenAreas.append(
-                Area(name=area, AIstatement=None, )
-            )
+    
 
 
 

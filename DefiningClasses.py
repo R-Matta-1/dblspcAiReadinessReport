@@ -2,7 +2,7 @@ from enum import Enum
 from pydantic import BaseModel
 
 class AreaType(Enum):
-    BDAndSales = "Buisness Development & Sales"
+    BDAndSales = "Business Development & Sales"
     ProductionWorkflow = "Production and Workflow"
     ClientExperience = "Client Experience"
     BackOffice = "Back Office"
