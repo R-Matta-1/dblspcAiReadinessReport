@@ -2,7 +2,7 @@ import json
 #import AgenticResponder
 import streamlit as st
 from scoringcriteria import ScoringCriteria
-from DefiningClasses import Form
+from DefiningClasses import Form, Area, AreaType
 from datetime import date
 
 class App:
@@ -36,12 +36,6 @@ class App:
         checkboxes = [st.session_state.SBDCheckbox, st.session_state.PWCheckbox, st.session_state.CECheckbox,
                       st.session_state.BOCheckbox, st.session_state.DGCheckbox]
 
-        focusAreas = ["Sales and Business Development", "Production and Workflow", "Client Experience", "Back Office",
-                      "Data and Governence"]
-        st.session_state.chosenAreas = []
-        for i in range(len(focusAreas)):
-            if checkboxes[i]:
-                 st.session_state.chosenAreas.append(focusAreas[i])
         focuscompletion = (sum(1 for checkbox in checkboxes if checkbox)) 
         if focuscompletion >= 3:
             if st.session_state.companyProfileData["websiteurl"]:
@@ -70,7 +64,24 @@ class App:
                 websiteurl = None
             )
             st.session_state.areasoffocussubmitted = True
+    
+    def createAreas():
+        checkboxes = [st.session_state.SBDCheckbox, st.session_state.PWCheckbox, st.session_state.CECheckbox,
+                      st.session_state.BOCheckbox, st.session_state.DGCheckbox]
+        focusAreas = [AreaType.BDAndSales, AreaType.ProductionWorkflow, AreaType.ClientExperience, AreaType.BackOffice, AreaType.DataAndGovernance]
+        st.session_state.chosenAreas = []
+        for i in range(len(focusAreas)):
+            if checkboxes[i]:
+                 st.session_state.chosenAreas.append(focusAreas[i])
         
+        st.session_state.chosenAreaObjects = []
+        for area in st.session_state.chosenAreas:
+            
+            st.session_state.chosenAreas.append(
+                Area(name=area, AIstatement=None, )
+            )
+
+
 
         
 
