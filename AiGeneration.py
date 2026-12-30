@@ -9,4 +9,4 @@ def AiInsightGeneration(form : DefiningClasses.Form):
         
     form.BiggestGoal = "Your biggest AI opportunity goes here"
     form.finalVerdict = "Your final AI readiness verdict goes here"
-    pass
+    return form
