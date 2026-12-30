@@ -29,6 +29,7 @@ class Form:
         self,
         report_date: str,
         client_name: str,
+        website_url: "WebsiteURL",
         Industry: str,
         NumEmployees: int,
         BiggestGoal:str,
@@ -39,6 +40,7 @@ class Form:
     ):
         self.report_date = report_date
         self.client_name = client_name
+        self.website_url = website_url
         self.Industry = Industry
         self.NumEmployees = NumEmployees
         self.BiggestGoal = BiggestGoal
@@ -55,6 +57,7 @@ class Form:
 test_form = Form(
     report_date="December 29, 2026",
     client_name="Something Manufacturing LLC",
+    website_url="https://www.example.com",
     Industry="Manufacturing",
     NumEmployees=42,
     BiggestGoal="Improve operational efficiency and reduce administrative overhead.",
