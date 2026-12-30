@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Readiness Assessment: {{ client_name }}</title>
+    <style>
+      /* xhtml2pdf: literal colors (no var()), tables for layout, sizes in pt */
+      @page {
+        size: letter;
+        margin: 36pt;
+      }
+      body {
+        font-family: Helvetica;
+        font-size: 10pt;
+        line-height: 1.4;
+        color: #1c1428;
+      }
+      td {
+        padding: 0;
+        vertical-align: middle;
+      }
+      h1 {
+        font-size: 22pt;
+        color: #ffffff;
+        margin: 0;
+      }
+      h3 {
+        font-size: 11.5pt;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      .pink {
+        color: #ea516b;
+      }
+      .hero {
+        background-color: #312351;
+        color: #ffffff;
+        padding: 18pt 20pt;
+      }
+      .verdict {
+        font-size: 12pt;
+        color: #f2ad7c;
+        margin-top: 12pt;
+        margin-bottom: 4pt;
+      }
+      .area {
+        border-bottom: 0.75pt solid #d9d6de;
+        padding: 9pt 0;
+      }
+      .score {
+        text-align: right;
+        color: #8b4aa8;
+        font-size: 11.5pt;
+      }
+    </style>
+  </head>
+  <body>
+    <table width="100%">
+      <tr>
+        <td><img src="PDFMaker/Assets/logo.svg" height="30" /></td>
+        <td align="right">{{ report_date }}</td>
+      </tr>
+    </table>
+    <p>&nbsp;</p>
+
+    <table width="100%">
+      <tr>
+        <td class="hero">
+          <h1>AI <span class="pink">readiness</span> assessment</h1>
+          <p>Prepared for {{ client_name }}</p>
+          <p class="verdict"><b>Final verdict: </b></p>
+          <p>{{ finalVerdict }}</p>
+        </td>
+      </tr>
+    </table>
+    <div><img src="{{ bar_uri() }}" width="720" height="7" /></div>
+
+    {% for area in areas %}
+    <div class="area">
+      <table width="100%">
+        <tr>
+          <td width="80%"><h3>{{ area.name }}</h3></td>
+          <td width="20%" class="score"><b>{{ area.score }}/100</b></td>
+        </tr>
+      </table>
+      <div><img src="{{ bar_uri(area.score) }}" width="720" height="7" /></div>
+      <p>{{ area.AIstatement }}</p>
+      <p><b>Initial Recommendation:</b> {{ area.AIquickWin }}</p>
+    </div>
+    {% endfor %}
+  </body>
+</html>
