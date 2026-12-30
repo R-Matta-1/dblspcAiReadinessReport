@@ -29,7 +29,7 @@ def GetCompanyPage(WebsiteURL:str):
         return {"error": str(e)}
 
 
-@tool
+
 def GetCompanyInfo(WebsiteURL:str):
     """
     Extracts additional company information from a company's website.
@@ -56,7 +56,7 @@ def GetCompanyInfo(WebsiteURL:str):
     """you are a tool to extract company information from a website,
     the following context is provided:
     {info} 
-     The user already has the company name, number of employees, and buisness type,
+     The user already has the client name, industry, num employees, 
      extract any additional relevant information you can find and present it concisely.
      """)
      
@@ -70,7 +70,6 @@ def GetCompanyInfo(WebsiteURL:str):
     return result
 
 
+print("something is happening")
     
-    
-    
-print(GetCompanyInfo.invoke({"WebsiteURL": "https://dblspc.com"}))
+print(GetCompanyInfo("https://dblspc.com"))
