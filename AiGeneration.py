@@ -1,4 +1,6 @@
 import DefiningClasses
+import langchain
+from langchain import OpenAI
 
 
 
@@ -8,21 +10,16 @@ def AiInsightGeneration(form : DefiningClasses.Form):
         area.AIstatement = "Your AI statement goes here"
         
         
-    form.BiggestGoal = "Your biggest AI opportunity goes here"
+    form.QuickWins = "Your biggest AI opportunity goes here"
     form.finalVerdict = "Your final AI readiness verdict goes here"
     return form
 
+# if statement that determines which agents will be utilized based on the form data.
 
 # final agent used to generate the AI insights
 # Define the agent name and instructions for what it should do with the form data
 # My agent will take all the information from the previous agents and summarize them.
 
 
-consultant_agent = AiInsightGeneration(
-    name =  "Ai Consultant Agent",
-    instructions = """
-    You are an AI consultant agent that takes in info with different details about a clients company
-    You are to summarize each of the areas provided by previous agents and break each section up into paragraphs.
-    """,
-    model = "gpt-4"
-)
+                     
+
