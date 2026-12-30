@@ -9,7 +9,7 @@ import sys
 import tempfile
 import DefiningClasses
 import xhtml2pdf.pisa as pisa
-import AiGeneration
+#import AiGeneration
 from PDFMaker.Assets.gradients import bar_uri
 
 
@@ -34,7 +34,8 @@ def Generate_html_report(form: DefiningClasses.Form):
         client_name=form.client_name,
         report_date=form.report_date,
         areas=form.areas,
-        finalVerdict=form.finalVerdict
+        finalVerdict=form.finalVerdict,
+        QuickWins=form.QuickWins
     )
     return html
 
@@ -44,11 +45,10 @@ def RenderToPDF(html):
         pisa.CreatePDF(html, dest=pdf_file)
 
 def GenerateReport(form: DefiningClasses.Form):
-    AiGeneration.AiInsightGeneration(form)
+   # AiGeneration.AiInsightGeneration(form)
     html = Generate_html_report(form)
     RenderToPDF(html)
     return "output.pdf"
 
+RenderToPDF(Generate_html_report(DefiningClasses.test_form))
     
-    
-GenerateReport(DefiningClasses.test_form)
