@@ -18,11 +18,43 @@ class App:
 
     #Submit Function
     def submitFunction(self):
-        if(self.companyname and self.PF1 and self.PF2 and self.PF3 and self.PF4 and self.PF5):
+        if (st.session_state.companyname and st.session_state.PF1 and st.session_state.PF2 and st.session_state.PF3 and st.session_state.PF4 and st.session_state.PF5):
             #ProfileData = Form(date.today(), self.companyname, self.PF1, self.PF2, self.PF4, )
+            st.session_state.companyProfileData = {
+            "companyname": st.session_state.companyname,
+            "PF1": st.session_state.PF1,
+            "PF2": st.session_state.PF2,
+            "PF3": st.session_state.PF3,
+            "PF4": st.session_state.PF4,
+            "PF5": st.session_state.PF5
+            }
             st.session_state.profilequestionssubmitted = True
 
-   # def
+    def submitFocus(self):
+        checkboxes = [st.session_state.SBDCheckbox, st.session_state.PWCheckbox, st.session_state.CECheckbox,
+                      st.session_state.BOCheckbox, st.session_state.DGCheckbox]
+
+        focusAreas = ["Sales and Business Development", "Production and Workflow", "Client Experience", "Back Office",
+                      "Data and Governence"]
+        chosenAreas = []
+        for i in range(len(focusAreas)):
+            if checkboxes[i]:
+                chosenAreas.append(focusAreas[i])
+        print(chosenAreas)
+        focuscompletion = (sum(1 for checkbox in checkboxes if checkbox)) 
+        if focuscompletion >= 3:
+            st.session_state.companyProfileForm = Form(
+            report_date = str(date.today()),
+            client_name = st.session_state.companyProfileData["companyname"],
+            Industry = st.session_state.companyProfileData["PF1"],
+            NumEmployees=st.session_state.companyProfileData["PF2"],
+            BiggestGoal=st.session_state.companyProfileData["PF3"],
+            TimeFrame=st.session_state.companyProfileData["PF4"],
+            finalVerdict=None,
+            areas=st.session_state.companyProfileData["PF5"]
+        )
+
+        
 
     #Header with logo and title
     def createHeader(self):
@@ -128,7 +160,7 @@ class App:
                 key = "PF5"
             )
             with PFColCompanyName:
-                self.companyname = st.text_input("Enter company name", placeholder="Type Answer...")
+                self.companyname = st.text_input("Enter company name", placeholder="Type Answer...", key = "companyname")
             st.space(11)
             if st.button("Submit Profile Questions", type = "primary", on_click=self.submitFunction):
                 pass
@@ -142,18 +174,29 @@ class App:
     
     def createAreasOfFocus(self):
         if "areasoffocussubmitted" not in st.session_state:
-            st.session_state.areasoffocus = False
-        if not st.session_state.areasoffocus and st.session_state.profilequestionssubmitted:
-            st.subheader("Select Areas of Focus")
+            st.session_state.areasoffocussubmitted = False
+        if not st.session_state.areasoffocussubmitted and st.session_state.profilequestionssubmitted:
+            FocusHeaderCol, FocusProgressCol = st.columns([1,3], gap = 'xsmall')
+            with FocusHeaderCol:
+                st.subheader("Select Areas of Focus")
+            with FocusProgressCol:
+                focusprogress = st.empty()
             with st.container(border = True, width=600):
                 self.SBDCheckbox = st.checkbox("Sales and Business Development", value=False, key = "SBDCheckbox")
                 self.PWCheckbox = st.checkbox("Production and Workflow", value=False, key = "PWCheckbox")
                 self.CECheckbox = st.checkbox("Client Experience", value=False, key = "CECheckbox")
                 self.BOCheckbox = st.checkbox("Back Office", value=False, key = "BOCheckbox")
                 self.DGCheckbox = st.checkbox("Data and Governance", value=False, key = "DGCheckbox")
-            if st.button("Done", type = "primary", on_click=self.submitFunction):
+            if st.button("Submit", type = "primary", width = 300, on_click=self.submitFocus):
                 pass
-                    
+            checkboxes = [self.SBDCheckbox, self.PWCheckbox, self.CECheckbox, self.BOCheckbox, self.DGCheckbox]
+            focuscompletion = (sum(1 for checkbox in checkboxes if checkbox)) 
+            progress = min(focuscompletion / 3, 1.0)
+            focusprogress.progress(
+                progress,
+                text=f"Minimum areas of interest {min(focuscompletion, 3)}/3"
+)
+                
 
 
 app = App()
