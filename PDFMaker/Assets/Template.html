@@ -32,10 +32,10 @@
         margin: 0;
       }
       .pink {
-        color: #ea516b;
+        color: #EA516B;
       }
       .hero {
-        background-color: #312351;
+        background-color: #2E204C;
         color: #ffffff;
         padding: 18pt 20pt;
       }
@@ -68,10 +68,13 @@
     <table width="100%">
       <tr>
         <td class="hero">
-          <h1>AI <span class="pink">readiness</span> assessment</h1>
-          <p>Prepared for {{ client_name }}</p>
-          <p class="verdict"><b>Final verdict: </b></p>
+          <h1>AI <span class="pink">Readiness</span> Assessment</h1>
+          <p>Prepared for  <b></b>{{ client_name }}</b></p>
+
+          <p class="verdict"><b>Final verdict: </b></p> 
           <p>{{ finalVerdict }}</p>
+          <p class="verdict"><b>Biggest AI Opportunity: </b></p>
+          <p>{{ BiggestGoal }}</p>
         </td>
       </tr>
     </table>

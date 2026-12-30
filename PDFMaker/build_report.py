@@ -44,11 +44,11 @@ def RenderToPDF(html):
         pisa.CreatePDF(html, dest=pdf_file)
 
 def GenerateReport(form: DefiningClasses.Form):
-    AiInsightGeneration(form)
+    AiGeneration.AiInsightGeneration(form)
     html = Generate_html_report(form)
     RenderToPDF(html)
     return "output.pdf"
 
     
     
-    
+GenerateReport(DefiningClasses.test_form)
