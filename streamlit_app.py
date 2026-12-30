@@ -4,6 +4,7 @@ import streamlit as st
 from scoringcriteria import ScoringCriteria
 from DefiningClasses import Form
 from datetime import date
+
 class App:
     #initializes app
     def __init__(self):
@@ -19,14 +20,14 @@ class App:
     #Submit Function
     def submitFunction(self):
         if (st.session_state.companyname and st.session_state.PF1 and st.session_state.PF2 and st.session_state.PF3 and st.session_state.PF4 and st.session_state.PF5):
-            #ProfileData = Form(date.today(), self.companyname, self.PF1, self.PF2, self.PF4, )
             st.session_state.companyProfileData = {
             "companyname": st.session_state.companyname,
             "PF1": st.session_state.PF1,
             "PF2": st.session_state.PF2,
             "PF3": st.session_state.PF3,
             "PF4": st.session_state.PF4,
-            "PF5": st.session_state.PF5
+            "PF5": st.session_state.PF5,
+            "websiteurl": st.session_state.websiteurl
             }
             st.session_state.profilequestionssubmitted = True
 
@@ -43,16 +44,32 @@ class App:
         print(chosenAreas)
         focuscompletion = (sum(1 for checkbox in checkboxes if checkbox)) 
         if focuscompletion >= 3:
-            st.session_state.companyProfileForm = Form(
-            report_date = str(date.today()),
-            client_name = st.session_state.companyProfileData["companyname"],
-            Industry = st.session_state.companyProfileData["PF1"],
-            NumEmployees=st.session_state.companyProfileData["PF2"],
-            BiggestGoal=st.session_state.companyProfileData["PF3"],
-            TimeFrame=st.session_state.companyProfileData["PF4"],
-            finalVerdict=None,
-            areas=st.session_state.companyProfileData["PF5"]
-        )
+            if st.session_state.companyProfileData["websiteurl"]:
+                st.session_state.companyProfileForm = Form(
+                report_date = str(date.today()),
+                client_name = st.session_state.companyProfileData["companyname"],
+                Industry = st.session_state.companyProfileData["PF1"],
+                NumEmployees=st.session_state.companyProfileData["PF2"],
+                QuickWins=st.session_state.companyProfileData["PF3"],
+                TimeFrame=st.session_state.companyProfileData["PF4"],
+                finalVerdict=None,
+                areas=st.session_state.companyProfileData["PF5"],
+                website_url = st.session_state.companyProfileData["websiteurl"]
+                )
+            else:
+                st.session_state.companyProfileForm = Form(
+                report_date = str(date.today()),
+                client_name = st.session_state.companyProfileData["companyname"],
+                Industry = st.session_state.companyProfileData["PF1"],
+                NumEmployees=st.session_state.companyProfileData["PF2"],
+                QuickWins=st.session_state.companyProfileData["PF3"],
+                TimeFrame=st.session_state.companyProfileData["PF4"],
+                finalVerdict=None,
+                areas=st.session_state.companyProfileData["PF5"],
+                websiteurl = None
+            )
+            st.session_state.areasoffocussubmitted = True
+        
 
         
 
@@ -161,14 +178,23 @@ class App:
             )
             with PFColCompanyName:
                 self.companyname = st.text_input("Enter company name", placeholder="Type Answer...", key = "companyname")
-            st.space(11)
-            if st.button("Submit Profile Questions", type = "primary", on_click=self.submitFunction):
-                pass
+
+            colWebsiteUrl, colSubmit = st.columns([1,1], gap = "xsmall")
+            with colWebsiteUrl:
+                self.websiteurl = st.text_input("Enter your website URL (Optional)", placeholder="Type Answer...", key = "websiteurl")
+            with colSubmit:
+                st.space(11)
+                if st.button("Submit Profile Questions", type = "primary", on_click=self.submitFunction):
+                    pass
                     
             
 
             PFQuestions = [self.PF1, self.PF2, self.PF3, self.PF4, self.PF5]
-            progress = sum(1 for answer in PFQuestions if answer is not None) / len(PFQuestions)
+            progress = sum(1 for answer in PFQuestions if answer is not None)
+            if(self.companyname is not ""):
+                progress += 1
+            progress = progress / (len(PFQuestions)+1)
+
 
             progressBar.progress(progress, text = "Profile Questions are " + str(int(progress*100)) + "% complete")
     
