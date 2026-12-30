@@ -73,7 +73,7 @@ class App:
                 NumEmployees=st.session_state.companyProfileData["PF2"],
                 BiggestGoal=st.session_state.companyProfileData["PF4"],
                 TimeFrame=st.session_state.companyProfileData["PF4"],
-                ClientInfoFromWebsite=None,
+                ClientInfoFromWebsite="",
                 finalVerdict="",
                 areas=st.session_state.chosenAreas,
                 website_url = st.session_state.companyProfileData["websiteurl"]
@@ -85,10 +85,11 @@ class App:
                 Industry = st.session_state.companyProfileData["PF1"],
                 NumEmployees=st.session_state.companyProfileData["PF2"],
                 BiggestGoal=st.session_state.companyProfileData["PF4"],
+                ClientInfoFromWebsite=""
                 TimeFrame=st.session_state.companyProfileData["PF5"],
                 finalVerdict="",
                 areas=st.session_state.chosenAreas,
-                websiteurl = None
+                websiteurl = ""
             )
             st.session_state.areasoffocussubmitted = True
     

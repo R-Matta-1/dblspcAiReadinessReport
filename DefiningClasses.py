@@ -55,6 +55,7 @@ test_form = Form(
     Industry="Manufacturing",
     NumEmployees=42,
     QuickWins=["Improve operational efficiency and reduce administrative overhead.", "some other thing"],
+    BiggestGoal = "Profits",
     TimeFrame="6 months",
     finalVerdict=(
         "Northstar Manufacturing has a strong foundation for AI adoption, "
