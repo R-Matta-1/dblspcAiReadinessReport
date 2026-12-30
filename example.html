@@ -1,180 +1,220 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <title>AI Readiness Report</title>
+    <meta charset="utf-8" />
+    <title>AI Readiness Assessment: Example Company</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;600&display=swap"
+    />
     <style>
+      /* Design tokens, sampled from the site screenshot */
+      :root {
+        --navy: #271b3d;
+        --violet: #3d2a6a;
+        --coral: #f2ad7c;
+        --pink: #ea516b;
+        --purple: #8b4aa8;
+        --mist: #f5f5f5;
+        --ink: #1c1428;
+      }
+      /* No page margin, so the color band can reach the paper edge */
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
       body {
-        font-family: Arial, sans-serif;
-        color: #252525;
-        max-width: 800px;
-        margin: 40px auto;
-        line-height: 1.6;
+        margin: 0;
+        font-family: Lexend, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-weight: 300;
+        font-size: 10pt;
+        line-height: 1.45;
+        color: var(--ink);
+        background: var(--mist);
+      }
+      .page {
+        max-width: 8.5in;
+        margin: 0 auto;
+      }
+      h1,
+      h2,
+      h3,
+      strong {
+        font-weight: 600;
+        margin: 0;
+      }
+      p {
+        margin: 0;
       }
 
-      header {
-        border-bottom: 3px solid #263b55;
-        padding-bottom: 20px;
-        margin-bottom: 30px;
+      /* Letterhead: white bar like the site's nav */
+      .letterhead {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+      .letterhead td {
+        padding: 12px 0.6in;
+        vertical-align: middle;
+      }
+      .logo {
+        height: 24px;
+        max-width: 130px;
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+      .dot {
+        color: var(--pink);
+      }
+      .date {
+        text-align: right;
+        font-size: 8.5pt;
       }
 
+      /* Hero band: title plus the final verdict */
+      .hero {
+        padding: 0.35in 0.6in;
+        color: #fff;
+        background: var(--navy);
+        background: linear-gradient(110deg, var(--navy), var(--violet));
+      }
       h1 {
-        color: #263b55;
+        font-size: 22pt;
+        line-height: 1.15;
       }
-      h2 {
-        color: #263b55;
-        font-size: 20px;
+      .accent {
+        color: var(--pink);
       }
-
-      .area {
-        padding: 20px;
-        margin-bottom: 20px;
-        border: 1px solid #ddd;
+      .client {
+        margin: 4px 0 18px;
+      }
+      .verdict {
+        display: inline-block;
+        padding: 6px 16px;
+        margin-bottom: 8px;
         border-radius: 6px;
+        font-size: 11pt;
+        font-weight: 500;
+        background: var(--pink);
+        background: linear-gradient(90deg, var(--pink), var(--purple));
       }
 
+      /* Areas: gray sheet, one ruled row each */
+      .areas {
+        padding: 0.1in 0.6in;
+      }
+      section {
+        padding: 14px 0;
+        border-top: 1px solid #d9d6de;
+        break-inside: avoid;
+      }
+      section:first-child {
+        border-top: 0;
+      }
+      h3 {
+        font-size: 11.5pt;
+      }
       .score {
-        font-size: 24px;
-        font-weight: bold;
-        color: #263b55;
+        float: right;
+        color: var(--purple);
       }
-
-      .ai-statement {
-        background: #f3f5f7;
-        padding: 15px;
-        border-left: 3px solid #263b55;
-        margin-top: 15px;
+      .track {
+        height: 6px;
+        margin: 6px 0 8px;
+        border-radius: 3px;
+        background: #e4e1e8;
       }
-
-      .notes {
-        min-height: 60px;
-        border-bottom: 1px solid #ddd;
-        margin-top: 15px;
-      }
-
-      footer {
-        margin-top: 40px;
-        border-top: 1px solid #ddd;
-        padding-top: 15px;
-        color: #777;
-        font-size: 12px;
+      .fill {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--pink);
+        background: linear-gradient(
+          90deg,
+          var(--coral),
+          var(--pink),
+          var(--purple)
+        );
       }
     </style>
   </head>
-
   <body>
-    <header>
-      <h1>AI Readiness Report</h1>
-      <p>Prepared for: Example Company</p>
-      <p>Date: December qqqq29, 2026</p>
-    </header>
+    <div class="page">
+      <table class="letterhead">
+        <tr>
+          <td>
+            <strong
+              ><img src="PDFMaker/Assets/logo.svg" height="30px" />
+            </strong>
+          </td>
+          <td class="date">December qqqq29, 2026</td>
+        </tr>
+      </table>
 
-    <section>
-      <h2>Assessment Overview</h2>
-      <p>
-        Thank you for completing the AI Readiness Quick Check. This report
-        provides an overview of your organization's current position and
-        opportunities for improvement.
-      </p>
-
-      <!-- OPEN SPACE FOR OVERALL ASSESSMENT -->
-      <div class="ai-statement">Your organization demonstrates...</div>
-    </section>
-
-    <h2>Assessment Results</h2>
-
-    
-    <div class="area">
-      <h2>Business Development & Sales</h2>
-
-      <div class="score">Score: 85</div>
-
-      <div class="ai-statement">
-        <strong>Assessment:</strong>
-        <p>Your organization demonstrates strong potential for AI integration in sales and business development. Existing customer acquisition processes could benefit from automated lead qualification and AI-assisted communication.</p>
+      <div class="hero">
+        <h1>AI <span class="accent">readiness</span> assessment</h1>
+        <p class="client">Prepared for Example Company</p>
+        <div class="verdict">Final verdict: Positive</div>
+        <p>Your organization demonstrates...</p>
       </div>
 
-      <!-- OPEN SPACE FOR ADDITIONAL NOTES -->
-      
-    </div>
-    
-    <div class="area">
-      <h2>Production and Workflow</h2>
-
-      <div class="score">Score: 62</div>
-
-      <div class="ai-statement">
-        <strong>Assessment:</strong>
-        <p>Some production workflows are already structured, but significant opportunities remain for automation. Repetitive administrative tasks could be streamlined through AI-powered workflow tools.</p>
+      <div class="areas">
+        
+        <section>
+          <h3>
+            Business Development & Sales <span class="score">85/100</span>
+          </h3>
+          <div class="track">
+            <div class="fill" style="width: 85%"></div>
+          </div>
+          <p>Your organization demonstrates strong potential for AI integration in sales and business development. Existing customer acquisition processes could benefit from automated lead qualification and AI-assisted communication.</p>
+        </section>
+        
+        <section>
+          <h3>
+            Production and Workflow <span class="score">62/100</span>
+          </h3>
+          <div class="track">
+            <div class="fill" style="width: 62%"></div>
+          </div>
+          <p>Some production workflows are already structured, but significant opportunities remain for automation. Repetitive administrative tasks could be streamlined through AI-powered workflow tools.</p>
+        </section>
+        
+        <section>
+          <h3>
+            Client Experience <span class="score">45/100</span>
+          </h3>
+          <div class="track">
+            <div class="fill" style="width: 45%"></div>
+          </div>
+          <p>Customer interactions currently rely heavily on manual processes. AI-powered support systems, automated follow-ups, and personalized communication could improve responsiveness and customer satisfaction.</p>
+        </section>
+        
+        <section>
+          <h3>
+            Back Office <span class="score">90/100</span>
+          </h3>
+          <div class="track">
+            <div class="fill" style="width: 90%"></div>
+          </div>
+          <p>Your back-office operations demonstrate a high level of readiness for AI adoption. Existing digital processes provide a strong foundation for document processing, reporting, and administrative automation.</p>
+        </section>
+        
+        <section>
+          <h3>
+            Data And Governance <span class="score">35/100</span>
+          </h3>
+          <div class="track">
+            <div class="fill" style="width: 35%"></div>
+          </div>
+          <p>Data organization and governance represent areas requiring attention before broader AI adoption. Establishing consistent data management practices and clear usage policies should be a priority.</p>
+        </section>
+        
       </div>
-
-      <!-- OPEN SPACE FOR ADDITIONAL NOTES -->
-      
     </div>
-    
-    <div class="area">
-      <h2>Client Experience</h2>
-
-      <div class="score">Score: 45</div>
-
-      <div class="ai-statement">
-        <strong>Assessment:</strong>
-        <p>Customer interactions currently rely heavily on manual processes. AI-powered support systems, automated follow-ups, and personalized communication could improve responsiveness and customer satisfaction.</p>
-      </div>
-
-      <!-- OPEN SPACE FOR ADDITIONAL NOTES -->
-      
-    </div>
-    
-    <div class="area">
-      <h2>Back Office</h2>
-
-      <div class="score">Score: 90</div>
-
-      <div class="ai-statement">
-        <strong>Assessment:</strong>
-        <p>Your back-office operations demonstrate a high level of readiness for AI adoption. Existing digital processes provide a strong foundation for document processing, reporting, and administrative automation.</p>
-      </div>
-
-      <!-- OPEN SPACE FOR ADDITIONAL NOTES -->
-      
-    </div>
-    
-    <div class="area">
-      <h2>Data And Governance</h2>
-
-      <div class="score">Score: 35</div>
-
-      <div class="ai-statement">
-        <strong>Assessment:</strong>
-        <p>Data organization and governance represent areas requiring attention before broader AI adoption. Establishing consistent data management practices and clear usage policies should be a priority.</p>
-      </div>
-
-      <!-- OPEN SPACE FOR ADDITIONAL NOTES -->
-      
-    </div>
-    
-    <div class="area">
-      <h2>Profile</h2>
-
-      <div class="score">Score: 0</div>
-
-      <div class="ai-statement">
-        <strong>Assessment:</strong>
-        <p>Your organization has a reasonable foundation for AI implementation. With targeted improvements to existing infrastructure and staff familiarity, adoption could be expanded across multiple departments.</p>
-      </div>
-
-      <!-- OPEN SPACE FOR ADDITIONAL NOTES -->
-      
-    </div>
-    
-
-    <section>
-      <h2>Recommendations & Next Steps</h2>
-
-      
-    </section>
-
-    <footer>AI Readiness Quick Check | Confidential Client Report</footer>
   </body>
 </html>
