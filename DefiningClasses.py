@@ -32,7 +32,7 @@ class Form:
         website_url: "WebsiteURL",
         Industry: str,
         NumEmployees: int,
-        BiggestGoal:str,
+        QuickWins:str,
         TimeFrame: str,
         finalVerdict: str,
         areas: list[Area],
@@ -43,7 +43,7 @@ class Form:
         self.website_url = website_url
         self.Industry = Industry
         self.NumEmployees = NumEmployees
-        self.BiggestGoal = BiggestGoal
+        self.QuickWins = QuickWins
         self.TimeFrame = TimeFrame
         self.areas = areas
         self.finalVerdict = finalVerdict
@@ -60,7 +60,7 @@ test_form = Form(
     website_url="https://www.example.com",
     Industry="Manufacturing",
     NumEmployees=42,
-    BiggestGoal="Improve operational efficiency and reduce administrative overhead.",
+    QuickWins="Improve operational efficiency and reduce administrative overhead.",
     TimeFrame="6 months",
     finalVerdict=(
         "Northstar Manufacturing has a strong foundation for AI adoption, "

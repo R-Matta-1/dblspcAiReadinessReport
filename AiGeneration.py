@@ -1,26 +1,8 @@
 import DefiningClasses
-from bs4 import BeautifulSoup
-import requests
+from AiTools import GetCompanyInfo
 
-
-def GetCompanyPage(WebsiteURL:str):
-    try:
-        response = requests.get(WebsiteURL)
-        if response.status_code == 200:
-            soup = BeautifulSoup(response.text, "html.parser")
-            return {
-                "title": soup.title.string if soup.title else "",
-                "meta_description": soup.find("meta", {"name": "description"})["content"]
-                if soup.find("meta", {"name": "description"}) else "",
-                "h1": soup.find("h1").get_text() if soup.find("h1") else "",
-                "text": soup.get_text() if soup else "",
-            }
-        else:
-            raise Exception(f"Failed to fetch website, status code: {response.status_code}")
-    except Exception as e:
-        return {"error": str(e)}
     
-print(GetCompanyPage("https://dblspc.com"))
+
 
 
 def AiInsightGeneration(form : DefiningClasses.Form = None, name: str = "", instructions: str = "", model: str = ""):
@@ -33,7 +15,7 @@ def AiInsightGeneration(form : DefiningClasses.Form = None, name: str = "", inst
             area.AIquickWin = "You should bla bla bla"
             area.AIstatement = "Your AI statement goes here"
 
-        form.BiggestGoal = "Your biggest AI opportunity goes here"
+        form.QuickWins = "Your biggest AI opportunity goes here"
         form.finalVerdict = "Your final AI readiness verdict goes here"
         return form
 
