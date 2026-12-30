@@ -11,7 +11,7 @@ import settings
 
 
 #Page markers from the dblspc Guidelines document
-HEADER= "Induest group Quick win Area What to measure"
+HEADER= "Industry group Quick win Area What to measure"
 
 STARTS = [r"Playbook:", r"What good looks like:", r"Exploring\.", r"Experimenting\.", r"Scaling\.", r"Watch for:", r"Industry notes:", r"Quick-win library", r"\u25cf", r"Keep it to one" ]
 
@@ -70,7 +70,7 @@ def open_store():
     return Chroma(
            collection_name=COLLECTION,
            embedding_function=OpenAIEmbeddings(model=settings.EMBED_MODEL),
-           persist_directory=settings.CHROM_DIR,
+           persist_directory=settings.CHROMA_DIR,
            collection_configuration=COSINE)
 
 if __name__=="__main__":
