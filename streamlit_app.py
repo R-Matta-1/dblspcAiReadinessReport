@@ -16,6 +16,7 @@ class App:
         self.createHeader()
         self.createCompanyProfileSection()
         self.createAreasOfFocus()
+        self.createSurveyQuestions()
 
     #Submit Function
     def submitFunction(self):
@@ -37,11 +38,10 @@ class App:
 
         focusAreas = ["Sales and Business Development", "Production and Workflow", "Client Experience", "Back Office",
                       "Data and Governence"]
-        chosenAreas = []
+        st.session_state.chosenAreas = []
         for i in range(len(focusAreas)):
             if checkboxes[i]:
-                chosenAreas.append(focusAreas[i])
-        print(chosenAreas)
+                 st.session_state.chosenAreas.append(focusAreas[i])
         focuscompletion = (sum(1 for checkbox in checkboxes if checkbox)) 
         if focuscompletion >= 3:
             if st.session_state.companyProfileData["websiteurl"]:
@@ -52,8 +52,9 @@ class App:
                 NumEmployees=st.session_state.companyProfileData["PF2"],
                 QuickWins=st.session_state.companyProfileData["PF3"],
                 TimeFrame=st.session_state.companyProfileData["PF4"],
+                ClientInfoFromWebsite=None,
                 finalVerdict=None,
-                areas=st.session_state.companyProfileData["PF5"],
+                areas=st.session_state.chosenAreas,
                 website_url = st.session_state.companyProfileData["websiteurl"]
                 )
             else:
@@ -62,10 +63,10 @@ class App:
                 client_name = st.session_state.companyProfileData["companyname"],
                 Industry = st.session_state.companyProfileData["PF1"],
                 NumEmployees=st.session_state.companyProfileData["PF2"],
-                QuickWins=st.session_state.companyProfileData["PF3"],
-                TimeFrame=st.session_state.companyProfileData["PF4"],
+                QuickWins=st.session_state.companyProfileData["PF4"],
+                TimeFrame=st.session_state.companyProfileData["PF5"],
                 finalVerdict=None,
-                areas=st.session_state.companyProfileData["PF5"],
+                areas=st.session_state.chosenAreas,
                 websiteurl = None
             )
             st.session_state.areasoffocussubmitted = True
@@ -198,6 +199,7 @@ class App:
 
             progressBar.progress(progress, text = "Profile Questions are " + str(int(progress*100)) + "% complete")
     
+    #Areas of Focus
     def createAreasOfFocus(self):
         if "areasoffocussubmitted" not in st.session_state:
             st.session_state.areasoffocussubmitted = False
@@ -223,6 +225,15 @@ class App:
                 text=f"Minimum areas of interest {min(focuscompletion, 3)}/3"
 )
                 
+    
+    #Survey Questions
+    def createSurveyQuestions(self):
+        if "surveyquestionscomplete" not in st.session_state:
+            st.session_state.surveyquestionscomplete = False
+        if not st.session_state.surveyquestionscomplete and st.session_state.profilequestionssubmitted and st.session_state.areasoffocussubmitted:
+            st.write(vars(st.session_state.companyProfileForm))
 
+
+    
 
 app = App()
