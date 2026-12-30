@@ -8,6 +8,8 @@ class AreaType(Enum):
     BackOffice = "Back Office"
     DataAndGovernance = "Data And Governance"
 
+
+
 class Area(BaseModel):
     name: AreaType
     score: int = 0
