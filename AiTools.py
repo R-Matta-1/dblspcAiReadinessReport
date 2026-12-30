@@ -6,9 +6,9 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain.tools import tool
 from langchain.chat_models import init_chat_model
 
-
 import os
 from dotenv import load_dotenv
+
 load_dotenv()
 
 def GetCompanyPage(WebsiteURL:str):
@@ -27,7 +27,6 @@ def GetCompanyPage(WebsiteURL:str):
             raise Exception(f"Failed to fetch website, status code: {response.status_code}")
     except Exception as e:
         return {"error": str(e)}
-
 
 
 def GetCompanyInfo(WebsiteURL:str):
@@ -70,6 +69,7 @@ def GetCompanyInfo(WebsiteURL:str):
     return result
 
 
+
+
 print("something is happening")
-    
 print(GetCompanyInfo("https://dblspc.com"))
