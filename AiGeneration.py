@@ -1,3 +1,6 @@
-def AiInsightGeneration(form):
-    # Implement AI insight generation logic here
+import DefiningClasses
+
+
+def AiInsightGeneration(form : DefiningClasses.Form):
+    
     pass
