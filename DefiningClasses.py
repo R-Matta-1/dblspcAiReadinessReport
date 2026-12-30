@@ -15,7 +15,7 @@ class Area:
         score: int = 0,
         AIstatement: str = "",
         AIquickWin: str = "",
-        questions: dict | None = None
+        questions: dict | None = None,
         strengths: list[str] | None = None,
         weaknesses: list[str] | None = None,
         reasoning: str = ""
