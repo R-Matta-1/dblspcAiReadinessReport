@@ -29,7 +29,7 @@ class FakeChatModel(BaseChatModel):
         return RunnableLambda(
             lambda _input: AiGeneration.ClientExperienceOutput(
                 AIstatement="Client Experience is in the Experimenting band (45/100) and needs consistent milestone updates.",
-                AIquickWin="Draft human-reviewed status update templates for key job stages over 30 days.",
+                #AIquickWin="Draft human-reviewed status update templates for key job stages over 30 days.",
                 strengths=["Customer inquiries are tracked"],
                 weaknesses=["No self-service support", "Feedback is rarely analyzed"],
                 reasoning="Score of 45 and manual email/phone handling align with Experimenting.",

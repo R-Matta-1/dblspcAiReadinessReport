@@ -9,15 +9,12 @@ import sys
 import tempfile
 import DefiningClasses
 import xhtml2pdf.pisa as pisa
-#import AiGeneration
+import AiGeneration
 from PDFMaker.Assets.gradients import bar_uri
 
 
 # inside Generate_html_report, after creating env
 
-#DefiningClasses.Area
-#DefiningClasses.AreaType
-# [ Area -> {score: "", name:  DefiningClasses.AreaType, dict(Questions)}]
 from jinja2 import Environment, FileSystemLoader
 
 
@@ -45,7 +42,7 @@ def RenderToPDF(html):
         pisa.CreatePDF(html, dest=pdf_file)
 
 def GenerateReport(form: DefiningClasses.Form):
-   # AiGeneration.AiInsightGeneration(form)
+    AiGeneration.AiInsightGeneration(form)
     html = Generate_html_report(form)
     RenderToPDF(html)
     return "output.pdf"

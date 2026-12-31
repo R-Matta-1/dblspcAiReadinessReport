@@ -35,10 +35,16 @@ def AiInsightGeneration(
     """
     if form is not None:
         active_llm = llm or build_chat_model(model=model or None)
+        run_bd_and_sales_agent(form, llm=active_llm)
         run_client_experience_agent(form, llm=active_llm)
+        
+        handled_areas = {
+            DefiningClasses.AreaType.BDAndSales.value,
+            DefiningClasses.AreaType.ClientExperience.value,
+        }
 
         for area in form.areas:
-            if getattr(area, "name", "") != "Client Experience":
+            if getattr(area, "name", "") not in handled_areas:
                 #area.AIquickWin = area.AIquickWin or "You should bla bla bla"
                 area.AIstatement = area.AIstatement or "Your AI statement goes here"
 
@@ -51,10 +57,60 @@ def AiInsightGeneration(
         "instructions": instructions,
         "model": model,
     }
+#----------- BD AND SALES (START) -----------
+class BDAndSalesOutput(BaseModel):
+    AIstatement: str = Field(description="AI readiness summary for Business Development & Sales.")
+    strengths: list[str] = Field(description="1-2 strengths of the area.")
+    weaknesses: list[str] = Field(description="1-2 weaknesses of the area.")
+    reasoning: str = Field(description="Explanation grounded in score and responses.")
 
-# client experience agent 
+def run_bd_and_sales_agent(
+    form: DefiningClasses.Form,
+    llm: Optional[BaseChatModel] = None,
+) -> Optional[BDAndSalesOutput]:
+    area = next(
+        (a for a in form.areas if getattr(a, "name", "") == "Business Development & Sales"),
+        None,
+    )
+    if area is None:
+        return None
+    #bd and sales prompt template
+    bd_and_sales = ChatPromptTemplate.from_template(
+        """
+        You are an expert AI consultant evaluating a business's Business Development & Sales readiness.
 
-# client experience output
+        - What good looks like: every lead is captured in one place, followed up on time, and prioritized by fit, so the owner isn't the bottleneck for growth.
+        - Exploring: Leads live in inboxes, notebooks, or memory, and follow-up depends on who remembers. Recommend getting every lead into one simple CRM before any AI. A CRM the team actually uses beats a powerful one nobody opens.
+        - Experimenting: A CRM or spreadsheet exists but is used unevenly, and proposals are rebuilt each time. Recommend a shared proposal and quote template library, with AI drafting first versions from the template and the prospect's details. Add written criteria for which leads get attention first.
+        - Scaling: The CRM is used consistently. Recommend lead scoring based on the business's own closed deals, automated follow-up sequences, and AI-assisted prospect research before first calls. Keep a person reviewing anything sent to a prospect.
+        - Watch for: owners who want AI to "find more leads" before they can track the ones they already get. Fix tracking first.
+
+        You will utilize this {info} to determine the business's Business Development & Sales readiness score.
+        """
+    )
+
+    #bd and sales agent chain
+    chain = bd_and_sales | (llm or build_chat_model()).with_structured_output(BDAndSalesOutput)
+    #bd and sales agent chain invocation
+    score = getattr(area, "score", 0)
+    questions = getattr(area, "questions", getattr(area, "__dict__", {}))
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+        "score": score,
+        "questions": questions,
+    }
+
+    result: BDAndSalesOutput = chain.invoke({"info": info_payload})
+
+    area.AIstatement = result.AIstatement
+    area.strengths = result.strengths
+    area.weaknesses = result.weaknesses
+    area.reasoning = result.reasoning
+    return result
+#----------- BD AND SALES (END) -----------
+
+#----------- CLIENT EXPERIENCE (START) -----------
 class ClientExperienceOutput(BaseModel):
     AIstatement: str = Field(description="AI readiness summary for Client Experience.")
     #-----Not Needed for this implementation-----# BUTTTT ILL KEEP IT FOR NOW JUST IN CASE
@@ -79,15 +135,15 @@ def run_client_experience_agent(
         You are an expert AI consultant evaluating a business's Client Experience readiness.
 
         - What good looks like: clients get timely answers and updates without chasing one specific person, and the business hears what clients think.
-        - Exploring: shared inbox/phone line and a simple response standard first; quick win is AI-drafted reply templates for common questions.
-        - Experimenting: automated status updates at key milestones (human-reviewed) plus a short post-job feedback request.
-        - Scaling: AI-written report summaries, smart routing, and feedback trend reviews.
-        - Watch for: customer-facing AI chat before basics are solid. No pricing or invented vendor names.
+        - Exploring: Clients call or email one person, and updates are built by hand. Recommend a shared inbox or phone line and a simple response standard (for example, same or next business day).
+        - Experimenting: Some templates or a portal exist. Recommend automated status updates at key points in the job or engagement, drafted with AI and reviewed before sending, plus a short feedback request after each job.
+        - Scaling: . Reporting and updates are largely automated. Recommend AI-written summaries in client reports, smart routing of incoming requests by type and urgency, and regular review of feedback trends.
+        - Watch for:  customer-facing AI chat before the basics are solid. Reliable responses from people come first; chatbots come later, if at all.
 
         You will utilize this {info} to determine the business's Client Experience readiness score.
         """
     )
-    
+
     #client experience agent chain
     chain = client_experience | (llm or build_chat_model()).with_structured_output(ClientExperienceOutput)
     #client experience agent chain invocation
@@ -108,3 +164,5 @@ def run_client_experience_agent(
     area.weaknesses = result.weaknesses
     area.reasoning = result.reasoning
     return result
+
+    #----------- CLIENT EXPERIENCE (END) -----------
