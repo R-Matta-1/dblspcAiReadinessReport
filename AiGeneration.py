@@ -38,10 +38,16 @@ def AiInsightGeneration(
         active_llm = llm or build_chat_model(model=AiTools.model or None)
         run_bd_and_sales_agent(form, llm=active_llm)
         run_client_experience_agent(form, llm=active_llm)
+        run_back_office_agent(form, llm=active_llm)
+        run_production_workflow_agent(form, llm=active_llm)
+        run_data_and_governance_agent(form, llm=active_llm)
 
         handled_areas = {
             DefiningClasses.AreaType.BDAndSales.value,
             DefiningClasses.AreaType.ClientExperience.value,
+            DefiningClasses.AreaType.BackOffice.value,
+            DefiningClasses.AreaType.ProductionWorkflow.value,
+            DefiningClasses.AreaType.DataAndGovernance.value,
         }
 
         for area in form.areas:
