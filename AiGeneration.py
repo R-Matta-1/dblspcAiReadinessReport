@@ -382,8 +382,9 @@ def run_final_agent(
 
         Your task 
         - Quick Wins: Identify realistic improvements that can be achieved within 30 days,
-        give basic reccomendations on the weaknesses of each department, prioritize the 
-        quick wins based on the departments that have the lowest scares and explain why they are useful,
+        give basic reccomendations on the weaknesses of each department. Provide a summary of quick wins and
+        explain how they will improve the overall readiness of each department and the overall readiness of the buisness.
+
 
         - Final Verdict: Provide a summary of the overall AI readiness of the business,
         summarize each depaartments AI readiness individually, include the scores of each department, 
@@ -391,6 +392,9 @@ def run_final_agent(
         how all of these together determine/define the buisness' overall AI readiness and give a final verdict
         on the business' overall AI readiness.
 
+        Do not change any scores given to you, and do not make up any information. Base your conclusions
+        soley on the information provided to you. If information is missing, note that in your response.
+        Keep the verdict detailed but easy to understand for the busiess owner.
         """
     )
 
