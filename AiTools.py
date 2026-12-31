@@ -1,12 +1,14 @@
 
+import json
+
 from bs4 import BeautifulSoup
 import requests
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain.tools import tool
 from langchain.chat_models import init_chat_model
-import DefiningClasses
-from DefiningClasses import Area , AreaType , Form
+from DefiningClasses import Area , AreaType , Form, test_form
+from pydantic import BaseModel , Field
 import os
 from dotenv import load_dotenv
 
@@ -29,8 +31,9 @@ def GetCompanyPage(WebsiteURL:str ):
     except Exception as e:
         return {"error": str(e)}
 
+model = init_chat_model(model="gemma-4-31b-it" , model_provider = "google_genai")
 
-def GetCompanyInfo(WebsiteURL:str,  form:DefiningClasses.Form):
+def GetCompanyInfo(WebsiteURL:str,  form: Form):
     """
     Extracts additional company information from a company's website.
 
@@ -70,38 +73,62 @@ def GetCompanyInfo(WebsiteURL:str,  form:DefiningClasses.Form):
      extract any additional relevant information you can find and present it concisely.
      """)
      
-    model = init_chat_model(model="gemma-4-31b-it" , model_provider = "google_genai")
     parser = StrOutputParser()
 
     chain = prompt | model | parser
 
-    result = chain.invoke({"info": Context, "existing_info": f"Client Name: {form.client_name}\nIndustry: {form.industry}\nNumber of Employees: {form.num_employees}" })
+    result = chain.invoke({"info": Context, "existing_info": f"Client Name: {form.client_name}\nIndustry: {form.Industry}\nNumber of Employees: {form.num_employees}" })
 
     return result
 
-# %%
 
-# Gets a form and   Returns a custom area
-def GenerateCustomArea(form:Form):
-    
-    quesitons = dict()
-    # The part where the AI genereated the questions
-    
-    for i in range(4):
-        quesitons[f"Question {i+1}"] = {
-            "How do you run your company?": {
-                "I do bad things in company": 0,
-                "I do mid things in my company": 1,
-                "I do minda things in my company": 2,
-                "I do good things in my company": 3   }
-        }
-    
-    
+
+
+
+# The following classes and functions are used to generate custom questions and areas based on the company's AI readiness.
+class CustomGeneratedQuestion(BaseModel):
+    question: str = Field(description="The question to be asked")
+    answers: list[str] = Field(
+        description="Possible answers, ordered from least to most AI-ready"
+    )
+
+class CustomGeneratedQuestions(BaseModel):
+    questions: list[CustomGeneratedQuestion] = Field(min_length=3, max_length=4)
+
+
+question_prompt = ChatPromptTemplate.from_template(
+    "Write 3-4 multiple choice questions assessing this company's AI readiness, "
+    "specific to the context below.\n\n<context>\n{context}\n</context>"
+)
+question_chain = question_prompt | model.with_structured_output(CustomGeneratedQuestions)
+
+
+# Gets a form and returns a custom area
+def GenerateCustomArea(form: Form):
+
+    context = json.dumps({
+        "client_name": form.client_name,
+        "industry": form.Industry,
+        "num_employees": form.NumEmployees,
+        "InfoFromWebsite": form.ClientInfoFromWebsite,
+        "Previous Awnsers": {
+            a.name: a.questionAwnser for a in form.areas if a.questionAwnser
+            },
+      
+    },   indent=2 ) 
+
+    result = question_chain.invoke({"context": context})
+
+    questions = {
+        q.question: {answer: score for score, answer in enumerate(q.answers)}
+        for q in result.questions
+    }
+
     return Area(
         name=AreaType.CustomArea,
         score=0,
         AIstatement="",
-        questions=quesitons,
+        questions=questions,
         questionAwnser={}
     )
     
@@ -110,4 +137,4 @@ print(GenerateCustomArea(test_form))
 
 
 #print(GetCompanyInfo("https://dblspc.com"))
-# %%
+
