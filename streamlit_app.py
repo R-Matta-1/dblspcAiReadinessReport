@@ -296,12 +296,24 @@ class App:
                 criteria = list(ScoringCriteria.DataAndGovernanceCriteria.values())
                 questionanswers = list(criteria[st.session_state.currentquestion].keys())
 
+            st.markdown("""
+            <style>
+            div[data-testid="stRadio"] label p {
+                font-size: 19px !important;
+            }
+            </style>
+            """, unsafe_allow_html=True)
             choice = st.radio(
                 question,
                 questionanswers,
                 horizontal=True
             )
-            
+            SBDQuestionProgress = len(st.session_state.chosenAreaObjects[st.session_state.currentsection].questions)
+            if len(st.session_state.chosenAreaObjects) == 3:
+                progress1, progress2, progress3 = st.columns([1,1,1], gap="xsmall")
+                with progress1:
+                    st.progress = 
+
                 
 
 
