@@ -38,15 +38,22 @@ def AiInsightGeneration(
         active_llm = llm or build_chat_model(model=AiTools.model or None)
         run_bd_and_sales_agent(form, llm=active_llm)
         run_client_experience_agent(form, llm=active_llm)
+        run_back_office_agent(form, llm=active_llm)
+        run_production_workflow_agent(form, llm=active_llm)
+        run_data_and_governance_agent(form, llm=active_llm)
+
+        run_final_agent(form, llm=active_llm)
 
         handled_areas = {
             DefiningClasses.AreaType.BDAndSales.value,
             DefiningClasses.AreaType.ClientExperience.value,
+            DefiningClasses.AreaType.BackOffice.value,
+            DefiningClasses.AreaType.ProductionWorkflow.value,
+            DefiningClasses.AreaType.DataAndGovernance.value,
         }
 
         for area in form.areas:
             if getattr(area, "name", "") not in handled_areas:
-                #area.AIquickWin = area.AIquickWin or "You should bla bla bla"
                 area.AIstatement = area.AIstatement or "Your AI statement goes here"
 
         form.QuickWins = form.QuickWins or "Your biggest AI opportunity goes here"
@@ -279,4 +286,129 @@ def run_client_experience_agent(
     area.reasoning = result.reasoning
     return result
 
-    #----------- CLIENT EXPERIENCE (END) -----------
+#----------- CLIENT EXPERIENCE (END) -----------
+
+#----------- DATA AND GOVERNANCE (START) -----------
+
+class DataAndGovernanceOutput(BaseModel):
+    AIstatement: str = Field(description="AI readiness summary for Data and Governance.")
+    strengths: list[str] = Field(description="1-2 strengths of the area.")
+    weaknesses: list[str] = Field(description="1-2 weaknesses of the area.")
+    reasoning: str = Field(description="Explanation grounded in score and responses.")
+
+def run_data_and_governance_agent(
+    form: DefiningClasses.Form,
+    llm: Optional[BaseChatModel] = None,
+) -> Optional[DataAndGovernanceOutput]:
+    area = next(
+        (a for a in form.areas if getattr(a, "name", "") == "Data And Governance"),
+        None,
+    )
+    if area is None:
+        return None
+    #data and governance prompt template
+    data_and_governance = ChatPromptTemplate.from_template(
+        """
+        You are an expert AI consultant evaluating a business's Data and Governance readiness.
+
+        - What good looks like: the team knows which AI tools are approved, what information must never go into them, where business data lives, and who makes technology decisions.
+        - Exploring: No rules, and the owner doesn't know who is using what. This always comes first: staff are almost certainly already pasting client information into free AI tools. Recommend a one-page AI use policy covering approved tools, what data is off limits (client personal and financial information, anything regulated), and who to ask. Pair it with one paid, business-grade AI tool so staff have a safe option.
+        - Experimenting: Informal guidance exists and data is on a shared drive. Recommend writing the policy down, organizing shared data so each system has an owner, and naming one person (or an outside provider) responsible for technology decisions.
+        - Scaling: A policy and approved tools are in place. Recommend short annual training, periodic checks that the policy is followed, and a simple technology plan with a budget.
+        - Industry notes: insurance, legal, accounting, healthcare, staffing, and education handle regulated or sensitive personal data, so governance carries more weight there. Recommend these businesses confirm any rules specific to their industry before adopting AI tools.
+        - Watch for: governance advice that sounds like a lecture. Frame it as what lets the team use AI confidently, not as a list of restrictions.
+
+        You will utilize this {info} to determine the business's Data and Governance readiness score.
+        """
+    )
+
+    #data and governance agent chain
+    chain = data_and_governance | (llm or build_chat_model()).with_structured_output(DataAndGovernanceOutput)
+    #data and governance agent chain invocation
+    score = getattr(area, "score", 0)
+    questions = getattr(area, "questions", getattr(area, "__dict__", {}))
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+        "score": score,
+        "questions": questions,
+    }
+
+    result: DataAndGovernanceOutput = chain.invoke({"info": info_payload})
+
+    area.AIstatement = result.AIstatement
+    area.strengths = result.strengths
+    area.weaknesses = result.weaknesses
+    area.reasoning = result.reasoning
+    return result
+
+#----------- DATA AND GOVERNANCE (END) -----------
+
+#----------- FINAL AGENT (START) -----------
+class finalAgentOutput(BaseModel):
+    QuickWins: str = Field(description="Realistic, achievable 30-day quick win with human review.")
+    finalVerdict: str = Field(description="Final AI readiness verdict for the business.")
+
+
+def run_final_agent(
+    form: DefiningClasses.Form, 
+    llm: Optional[BaseChatModel] = None,
+    ) -> Optional[finalAgentOutput]:
+    agent_outputs = []
+    for area in form.areas:
+        agent_outputs.append({
+            "name": getattr(area, "name", ""),
+            "score": getattr(area, "score", 0),
+            "AIstatement": getattr(area, "AIstatement", ""),
+            "strengths": getattr(area, "strengths", []),
+            "weaknesses": getattr(area, "weaknesses", []),
+            "reasoning": getattr(area, "reasoning", ""),
+        })
+    #final agent prompt template
+    final_agent = ChatPromptTemplate.from_template(
+        """
+        You are an expert in AI Efficiency as readiness. You will go through each category of a buisnesses' AI
+        readiness and provide a final verdict and realistic quick wins for the buisness.
+
+        The information from the previous agents and departmental scores will be provided to you here
+        <context>
+        {agent_outputs}
+        </context>
+
+        The companies information will be provided to you here
+        <context>
+        {info}
+        </context>
+
+        Your task 
+        - Quick Wins: Identify realistic improvements that can be achieved within 30 days,
+        give basic reccomendations on the weaknesses of each department. Provide a summary of quick wins and
+        explain how they will improve the overall readiness of each department and the overall readiness of the buisness.
+
+
+        - Final Verdict: Provide a summary of the overall AI readiness of the business,
+        summarize each depaartments AI readiness individually, include the scores of each department, 
+        explain the reasoning (strengths and weaknesses) behind the scores of each department, explain
+        how all of these together determine/define the buisness' overall AI readiness and give a final verdict
+        on the business' overall AI readiness.
+
+        Do not change any scores given to you, and do not make up any information. Base your conclusions
+        soley on the information provided to you. If information is missing, note that in your response.
+        Keep the verdict detailed but easy to understand for the busiess owner.
+        """
+    )
+
+    #final agent chain
+    chain = final_agent | (llm or build_chat_model()).with_structured_output(finalAgentOutput)
+    #final agent chain invocation
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+    }
+
+    result: finalAgentOutput = chain.invoke({"info": info_payload, "agent_outputs": agent_outputs})
+
+    form.QuickWins = result.QuickWins
+    form.finalVerdict = result.finalVerdict
+    return result
+#----------- FINAL AGENT (END) -----------

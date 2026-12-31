@@ -26,7 +26,6 @@ def Generate_html_report(form: DefiningClasses.Form):
     env.globals["bar_uri"] = bar_uri   # lets the template call bar_uri(score)
 
     template = env.get_template("Template.html")    
-
     html = template.render(
         client_name=form.client_name,
         report_date=form.report_date,
