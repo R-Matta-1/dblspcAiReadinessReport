@@ -279,9 +279,10 @@ def run_client_experience_agent(
     area.reasoning = result.reasoning
     return result
 
-    #----------- CLIENT EXPERIENCE (END) -----------
+#----------- CLIENT EXPERIENCE (END) -----------
 
 #----------- DATA AND GOVERNANCE (START) -----------
+
 class DataAndGovernanceOutput(BaseModel):
     AIstatement: str = Field(description="AI readiness summary for Data and Governance.")
     strengths: list[str] = Field(description="1-2 strengths of the area.")
@@ -293,7 +294,7 @@ def run_data_and_governance_agent(
     llm: Optional[BaseChatModel] = None,
 ) -> Optional[DataAndGovernanceOutput]:
     area = next(
-        (a for a in form.areas if getattr(a, "name", "") == "Data and Governance"),
+        (a for a in form.areas if getattr(a, "name", "") == "Data And Governance"),
         None,
     )
     if area is None:
@@ -303,23 +304,12 @@ def run_data_and_governance_agent(
         """
         You are an expert AI consultant evaluating a business's Data and Governance readiness.
 
-        - What good looks like: the team knows which AI tools are approved, what information must
-        never go into them, where business data lives, and who makes technology decisions.
-        - Exploring. No rules, and the owner doesn't know who is using what. This always comes first:
-        staff are almost certainly already pasting client information into free AI tools. Recommend a
-        one-page AI use policy covering approved tools, what data is off limits (client personal and
-        financial information, anything regulated), and who to ask. Pair it with one paid, business-grade
-        AI tool so staff have a safe option.
-        Experimenting. Informal guidance exists and data is on a shared drive. Recommend writing the
-        policy down, organizing shared data so each system has an owner, and naming one person (or
-        an outside provider) responsible for technology decisions.
-        Scaling. A policy and approved tools are in place. Recommend short annual training, periodic
-        checks that the policy is followed, and a simple technology plan with a budget.
-        Industry notes: insurance, legal, accounting, healthcare, staffing, and education handle
-        regulated or sensitive personal data, so governance carries more weight there. Recommend
-        these businesses confirm any rules specific to their industry before adopting AI tools.
-        Watch for: governance advice that sounds like a lecture. Frame it as what lets the team use AI
-        confidently, not as a list of restrictions.
+        - What good looks like: the team knows which AI tools are approved, what information must never go into them, where business data lives, and who makes technology decisions.
+        - Exploring: No rules, and the owner doesn't know who is using what. This always comes first: staff are almost certainly already pasting client information into free AI tools. Recommend a one-page AI use policy covering approved tools, what data is off limits (client personal and financial information, anything regulated), and who to ask. Pair it with one paid, business-grade AI tool so staff have a safe option.
+        - Experimenting: Informal guidance exists and data is on a shared drive. Recommend writing the policy down, organizing shared data so each system has an owner, and naming one person (or an outside provider) responsible for technology decisions.
+        - Scaling: A policy and approved tools are in place. Recommend short annual training, periodic checks that the policy is followed, and a simple technology plan with a budget.
+        - Industry notes: insurance, legal, accounting, healthcare, staffing, and education handle regulated or sensitive personal data, so governance carries more weight there. Recommend these businesses confirm any rules specific to their industry before adopting AI tools.
+        - Watch for: governance advice that sounds like a lecture. Frame it as what lets the team use AI confidently, not as a list of restrictions.
 
         You will utilize this {info} to determine the business's Data and Governance readiness score.
         """
@@ -344,3 +334,7 @@ def run_data_and_governance_agent(
     area.weaknesses = result.weaknesses
     area.reasoning = result.reasoning
     return result
+
+#----------- DATA AND GOVERNANCE (END) -----------
+
+  

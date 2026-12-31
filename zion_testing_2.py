@@ -71,6 +71,20 @@ class FakeChatModel(BaseChatModel):
                     reasoning="Score of 90 with digital systems and partial automation aligns with Scaling.",
                 )
 
+            if schema is ai_gen.DataAndGovernanceOutput or schema_name == "DataAndGovernanceOutput":
+                return ai_gen.DataAndGovernanceOutput(
+                    AIstatement=(
+                        "Data and Governance is in the Exploring band (35/100) and should be "
+                        "addressed first with a simple one-page AI use policy and approved tool list."
+                    ),
+                    strengths=["A centralized data repository is partially in place"],
+                    weaknesses=[
+                        "Data access permissions are not documented",
+                        "No data retention policies are established",
+                    ],
+                    reasoning="Score of 35 with missing access and retention policies aligns with Exploring.",
+                )
+
             return ai_gen.ClientExperienceOutput(
                 AIstatement=(
                     "Client Experience is in the Experimenting band (45/100) "
@@ -135,7 +149,7 @@ def main() -> None:
     parser.add_argument("--fetch-web", action="store_true", help="Refresh ClientInfoFromWebsite from website_url.")
     parser.add_argument(
         "--area",
-        choices=["bd", "pw", "bo", "ce", "all"],
+        choices=["bd", "pw", "bo", "ce", "dg", "all"],
         default="all",
         help="Which agent function to run.",
     )
@@ -169,6 +183,10 @@ def main() -> None:
         ai_gen.run_client_experience_agent(form, llm=llm)
         print("-" * 60)
         print_area_result(get_area(form, dc.AreaType.ClientExperience), dc.AreaType.ClientExperience.value)
+    elif args.area == "dg":
+        ai_gen.run_data_and_governance_agent(form, llm=llm)
+        print("-" * 60)
+        print_area_result(get_area(form, dc.AreaType.DataAndGovernance), dc.AreaType.DataAndGovernance.value)
     else:
         updated = ai_gen.AiInsightGeneration(form=form, llm=llm)
         assert updated is form
@@ -177,6 +195,7 @@ def main() -> None:
             dc.AreaType.ProductionWorkflow,
             dc.AreaType.BackOffice,
             dc.AreaType.ClientExperience,
+            dc.AreaType.DataAndGovernance,
         ):
             print("-" * 60)
             print_area_result(get_area(updated, area_type), area_type.value)
