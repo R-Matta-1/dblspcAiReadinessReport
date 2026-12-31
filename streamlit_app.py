@@ -43,13 +43,13 @@ class App:
         
         st.session_state.chosenAreaObjects = []
         for area in st.session_state.chosenAreas:
-            if area is AreaType.BDAndSales:
+            if area == AreaType.BDAndSales:
                 questions = ScoringCriteria.SalesandBusinessDevelopmentQuestions
-            elif area is AreaType.ProductionWorkflow:
+            elif area == AreaType.ProductionWorkflow:
                 questions = ScoringCriteria.ProductionAndWorkflowQuestions
-            elif area is AreaType.ClientExperience:
+            elif area == AreaType.ClientExperience:
                 questions = ScoringCriteria.ClientExperienceQuestions
-            elif area is AreaType.BackOffice:
+            elif area == AreaType.BackOffice:
                 questions = ScoringCriteria.BackOfficeQuestions
             else:
                 questions = ScoringCriteria.DataAndGovernanceQuestions
@@ -306,7 +306,7 @@ class App:
                     progressValues[areaName],
                     text=f"{areaName}: {int(progressValues[areaName] * 100)}%"
                 )
-            if area is AreaType.BDAndSales.value:
+            if area == AreaType.BDAndSales.value:
                 criteria = list(ScoringCriteria.SalesandBusinessDevelopmentCriteria.values())
                 questionanswers = list(criteria[st.session_state.currentquestion].keys())
                 
@@ -338,7 +338,37 @@ class App:
                 questionanswers,
                 horizontal=True
             )
-           
+            if(st.session_state.currentquestion == len(list(questions.keys()))-1 and st.session_state.currentsection == len(st.session_state.chosenAreaObjects)-1):
+                if st.button("Submit Survey", type = "primary", width=300, on_click=self.submitAnswer, args=(area, choice, questions)):
+                    pass
+            else:
+                if st.button("Next Question", type = "primary", width=300, on_click=self.submitAnswer, args=(area, choice, questions)):
+                    pass
+            
+
+
+    def submitAnswer(self, area, choice, questions):
+        if area == AreaType.BDAndSales.value:
+            st.session_state.SBDAnswerList.append(choice)       
+        elif area == AreaType.ProductionWorkflow.value:
+            st.session_state.PWAnswerList.append(choice)
+        elif area == AreaType.ClientExperience.value:
+            st.session_state.CEAnswerList.append(choice)
+        elif area == AreaType.BackOffice.value:
+            st.session_state.BOAnswerList.append(choice)
+        elif area == AreaType.DataAndGovernance.value:
+            st.session_state.DGAnswerList.append(choice)
+        if(st.session_state.currentquestion < len(list(questions.keys()))-1):
+            st.session_state.currentquestion += 1
+        elif(st.session_state.currentquestion == len(list(questions.keys()))-1 and st.session_state.currentsection < len(st.session_state.chosenAreaObjects)-1):
+            st.session_state.currentsection += 1
+            st.session_state.currentquestion = 0
+        else:
+            st.session_state.surveyquestionscomplete = True
+
+                        
+        
+
 
             
 
