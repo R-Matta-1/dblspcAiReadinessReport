@@ -99,7 +99,7 @@ def main() -> None:
     print(f"Model      : {'FakeChatModel' if args.fake else (args.model or os.getenv('LLM_MODEL'))}")
     print(f"Area       : {ce.name} [{ce.score}/100]")
     print(f"  Statement : {ce.AIstatement}")
-    print(f"  Quick Win : {ce.AIquickWin}")
+    #print(f"  Quick Win : {ce.AIquickWin}")
     print(f"  Strengths : {ce.strengths}")
     print(f"  Weaknesses: {ce.weaknesses}")
     print(f"  Reasoning : {ce.reasoning}")

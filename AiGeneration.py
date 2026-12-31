@@ -39,7 +39,7 @@ def AiInsightGeneration(
 
         for area in form.areas:
             if getattr(area, "name", "") != "Client Experience":
-                area.AIquickWin = area.AIquickWin or "You should bla bla bla"
+                #area.AIquickWin = area.AIquickWin or "You should bla bla bla"
                 area.AIstatement = area.AIstatement or "Your AI statement goes here"
 
         form.QuickWins = form.QuickWins or "Your biggest AI opportunity goes here"
@@ -57,7 +57,8 @@ def AiInsightGeneration(
 # client experience output
 class ClientExperienceOutput(BaseModel):
     AIstatement: str = Field(description="AI readiness summary for Client Experience.")
-    AIquickWin: str = Field(description="Realistic, achievable 30-day quick win with human review.")
+    #-----Not Needed for this implementation-----# BUTTTT ILL KEEP IT FOR NOW JUST IN CASE
+            #AIquickWin: str = Field(description="Realistic, achievable 30-day quick win with human review.")
     strengths: list[str] = Field(description="1-2 strengths of the area.")
     weaknesses: list[str] = Field(description="1-2 weaknesses of the area.")
     reasoning: str = Field(description="Explanation grounded in score and responses.")
@@ -88,18 +89,21 @@ def run_client_experience_agent(
     )
     
     #client experience agent chain
-    chain = client_experience | (llm or build_chat_model()).with_structured_output(ClientExperienceOutput) | parser
+    chain = client_experience | (llm or build_chat_model()).with_structured_output(ClientExperienceOutput)
     #client experience agent chain invocation
-    result: ClientExperienceOutput = chain.invoke({
-        # maybe we can put score and questions into a string named context, and put it in a dictionary called info?
-        # so when we call the chain.invoke, we can pass in {"info": context} instead of vairables score and questions separately?
-        # - marlee
-        "score": getattr(area, "score", 0),
-        "questions": getattr(area, "questions", getattr(area, "__dict__", {})),
-    })
+    score = getattr(area, "score", 0)
+    questions = getattr(area, "questions", getattr(area, "__dict__", {}))
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+        "score": score,
+        "questions": questions,
+    }
+
+    result: ClientExperienceOutput = chain.invoke({"info": info_payload})
 
     area.AIstatement = result.AIstatement
-    area.AIquickWin = result.AIquickWin
+    #area.AIquickWin = result.AIquickWin
     area.strengths = result.strengths
     area.weaknesses = result.weaknesses
     area.reasoning = result.reasoning

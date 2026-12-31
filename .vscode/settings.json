@@ -1,3 +1,6 @@
 {
-  "python.analysis.extraPaths": ["./PDFMaker/Assets"]
+  "python.analysis.extraPaths": [
+    "./PDFMaker/Assets"
+  ],
+  "python.terminal.useEnvFile": true
 }
