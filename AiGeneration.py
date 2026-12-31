@@ -37,7 +37,7 @@ def AiInsightGeneration(
         active_llm = llm or build_chat_model(model=model or None)
         run_bd_and_sales_agent(form, llm=active_llm)
         run_client_experience_agent(form, llm=active_llm)
-        
+
         handled_areas = {
             DefiningClasses.AreaType.BDAndSales.value,
             DefiningClasses.AreaType.ClientExperience.value,
@@ -58,6 +58,7 @@ def AiInsightGeneration(
         "model": model,
     }
 #----------- BD AND SALES (START) -----------
+
 class BDAndSalesOutput(BaseModel):
     AIstatement: str = Field(description="AI readiness summary for Business Development & Sales.")
     strengths: list[str] = Field(description="1-2 strengths of the area.")
@@ -108,9 +109,65 @@ def run_bd_and_sales_agent(
     area.weaknesses = result.weaknesses
     area.reasoning = result.reasoning
     return result
+
 #----------- BD AND SALES (END) -----------
 
+#----------- Production and Workflow (START) -----------
+
+class ProductionWorkflowOutput(BaseModel):
+    AIstatement: str = Field(description="AI readiness summary for Production and Workflow.")
+    strengths: list[str] = Field(description="1-2 strengths of the area.")
+    weaknesses: list[str] = Field(description="1-2 weaknesses of the area.")
+    reasoning: str = Field(description="Explanation grounded in score and responses.")
+
+def run_production_workflow_agent(
+    form: DefiningClasses.Form,
+    llm: Optional[BaseChatModel] = None,
+) -> Optional[ProductionWorkflowOutput]:
+    area = next(
+        (a for a in form.areas if getattr(a, "name", "") == "Production and Workflow"),
+        None,
+    )
+    if area is None:
+        return None
+    #production and workflow prompt template
+    production_workflow = ChatPromptTemplate.from_template(
+        """
+        You are an expert AI consultant evaluating a business's Production and Workflow readiness.
+
+        - What good looks like: the team's core work is written down, repetitive tasks are handled by templates, automation, or AI, and people spend their time on work that needs judgment.
+        - Exploring: Processes live in people's heads and repetitive work is fully manual. Recommend writing down the top five processes first, step by step. AI can't help with a process nobody can describe. 
+        - Experimenting: Some templates and automation exist, and a few people use AI on their own. Recommend turning individual AI use into shared, repeatable workflows: one prompt library the whole team uses, and one or two tasks moved fully to AI-assisted drafting with review. Start tracking time on the tasks being changed so results can be measured.
+        - Scaling: AI is part of daily work. Recommend connecting tools so work passes between them without retyping, and automating multi-step workflows (intake to job to invoice) with people approving key steps.
+        - Watch for: automating a broken process. If the steps are unclear or inconsistent, document and simplify before automating.
+        You will utilize this {info} to determine the business's Production and Workflow readiness score.
+        """
+    )
+
+    #production and workflow agent chain
+    chain = production_workflow | (llm or build_chat_model()).with_structured_output(ProductionWorkflowOutput)
+    #production and workflow agent chain invocation
+    score = getattr(area, "score", 0)
+    questions = getattr(area, "questions", getattr(area, "__dict__", {}))
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+        "score": score,
+        "questions": questions,
+    }
+
+    result: ProductionWorkflowOutput = chain.invoke({"info": info_payload})
+
+    area.AIstatement = result.AIstatement
+    area.strengths = result.strengths
+    area.weaknesses = result.weaknesses
+    area.reasoning = result.reasoning
+    return result
+
+#----------- Production and Workflow (END) -----------
+
 #----------- CLIENT EXPERIENCE (START) -----------
+
 class ClientExperienceOutput(BaseModel):
     AIstatement: str = Field(description="AI readiness summary for Client Experience.")
     #-----Not Needed for this implementation-----# BUTTTT ILL KEEP IT FOR NOW JUST IN CASE
