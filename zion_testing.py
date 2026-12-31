@@ -29,7 +29,7 @@ class FakeChatModel(BaseChatModel):
         return RunnableLambda(
             lambda _input: AiGeneration.ClientExperienceOutput(
                 AIstatement="Client Experience is in the Experimenting band (45/100) and needs consistent milestone updates.",
-                AIquickWin="Draft human-reviewed status update templates for key job stages over 30 days.",
+                #AIquickWin="Draft human-reviewed status update templates for key job stages over 30 days.",
                 strengths=["Customer inquiries are tracked"],
                 weaknesses=["No self-service support", "Feedback is rarely analyzed"],
                 reasoning="Score of 45 and manual email/phone handling align with Experimenting.",
@@ -99,7 +99,7 @@ def main() -> None:
     print(f"Model      : {'FakeChatModel' if args.fake else (args.model or os.getenv('LLM_MODEL'))}")
     print(f"Area       : {ce.name} [{ce.score}/100]")
     print(f"  Statement : {ce.AIstatement}")
-    print(f"  Quick Win : {ce.AIquickWin}")
+    #print(f"  Quick Win : {ce.AIquickWin}")
     print(f"  Strengths : {ce.strengths}")
     print(f"  Weaknesses: {ce.weaknesses}")
     print(f"  Reasoning : {ce.reasoning}")

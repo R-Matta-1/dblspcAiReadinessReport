@@ -15,6 +15,7 @@ class Area(BaseModel):
     name: str
     score: int = 0
     AIstatement: str = "" # 2-3 sentences
+#   AIquickWin: str = "" # 1-2 sentences
     questions: dict | None = None # {Question: {awnser: Score} }
     questionAwnser: dict | None = None # {Question: Awnser }
     strengths: list[str] | None = None
@@ -35,7 +36,7 @@ class Form(BaseModel):
     website_url: str
     ClientInfoFromWebsite: str
     Industry: str
-    NumEmployees: int
+    NumEmployees: str
     QuickWins: list[str] = []
     BiggestGoal: str
     TimeFrame: str
@@ -47,25 +48,23 @@ class Form(BaseModel):
 
 # Test data for testing, you can import this to test agents or reports
 test_form = Form(
-    report_date="Short, date format YYYY-MM-DD",
-    client_name="Short, company name",
-    website_url="Short, valid website URL",
-
-    ClientInfoFromWebsite="Medium size, 6 lines defining company",
-
-    Industry="Short, industry name",
-    NumEmployees=45,
-
-    QuickWins=[
-        "Short, 1 sentence describing quick win #1",
-        "Short, 1 sentence describing quick win #2",
-    ],
-
-    BiggestGoal="Short, 1 sentence defining company goal",
-    TimeFrame="Short, estimated implementation timeframe",
-
-    finalVerdict="Medium size, 2-4 sentences summarizing AI readiness",
-
+    report_date="December 29, 2026",
+    client_name="Something Manufacturing LLC",
+    website_url="https://www.example.com",
+    ClientInfoFromWebsite="Sample client info from website",
+    Industry="Manufacturing",
+    NumEmployees="42",
+    QuickWins=["Improve operational efficiency and reduce administrative overhead.", "some other thing"],
+    BiggestGoal = "Profits",
+    TimeFrame="6 months",
+    finalVerdict=(
+        "Northstar Manufacturing has a strong foundation for AI adoption, "
+        "particularly in production workflows and back-office operations. "
+        "Several opportunities exist to reduce repetitive tasks, improve "
+        "data accessibility, and streamline communication. We recommend "
+        "starting with low-risk automation projects before expanding into "
+        "more advanced AI integrations."
+    ),
     areas=[
         Area(
             name=AreaType.BDAndSales,
