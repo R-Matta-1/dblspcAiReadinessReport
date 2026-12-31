@@ -275,7 +275,37 @@ class App:
             questionKeys = list(questions.keys())
             question = questionKeys[st.session_state.currentquestion]
             area = st.session_state.chosenAreaObjects[st.session_state.currentsection].name
-            st.write(area)
+            SBDQuestionProgress = len(st.session_state.SBDAnswerList) / len(ScoringCriteria.SalesandBusinessDevelopmentQuestions)
+            PWQuestionProgress = len(st.session_state.PWAnswerList) / len(ScoringCriteria.ProductionAndWorkflowQuestions)
+            CEAnswerProgress = len(st.session_state.CEAnswerList) / len(ScoringCriteria.ClientExperienceQuestions)
+            BOAnswerProgress = len(st.session_state.BOAnswerList) / len(ScoringCriteria.BackOfficeQuestions)
+            DGAnswerProgress = len(st.session_state.DGAnswerList) / len(ScoringCriteria.DataAndGovernanceQuestions)
+           
+            progressbarDict = {}
+            progressCols = st.columns(
+                len(st.session_state.chosenAreaObjects),
+                gap="xsmall"
+            )
+            for i, areaObject in enumerate(st.session_state.chosenAreaObjects):
+                with progressCols[i]:
+                    progressbarDict[areaObject.name] = st.empty()
+            
+
+                progressValues = {
+                AreaType.BDAndSales.value: SBDQuestionProgress,
+                AreaType.ProductionWorkflow.value: PWQuestionProgress,
+                AreaType.ClientExperience.value: CEAnswerProgress,
+                AreaType.BackOffice.value: BOAnswerProgress,
+                AreaType.DataAndGovernance.value: DGAnswerProgress
+            }
+
+            for areaObject in st.session_state.chosenAreaObjects:
+                areaName = areaObject.name
+
+                progressbarDict[areaName].progress(
+                    progressValues[areaName],
+                    text=f"{areaName}: {int(progressValues[areaName] * 100)}%"
+                )
             if area is AreaType.BDAndSales.value:
                 criteria = list(ScoringCriteria.SalesandBusinessDevelopmentCriteria.values())
                 questionanswers = list(criteria[st.session_state.currentquestion].keys())
@@ -308,11 +338,9 @@ class App:
                 questionanswers,
                 horizontal=True
             )
-            SBDQuestionProgress = len(st.session_state.chosenAreaObjects[st.session_state.currentsection].questions)
-            if len(st.session_state.chosenAreaObjects) == 3:
-                progress1, progress2, progress3 = st.columns([1,1,1], gap="xsmall")
-                with progress1:
-                    st.progress = 
+           
+
+            
 
                 
 
