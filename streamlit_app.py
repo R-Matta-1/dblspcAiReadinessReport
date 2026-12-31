@@ -75,7 +75,7 @@ class App:
                 TimeFrame=st.session_state.companyProfileData["PF4"],
                 ClientInfoFromWebsite="",
                 finalVerdict="",
-                areas=st.session_state.chosenAreas,
+                areas=st.session_state.chosenAreaObjects,
                 website_url = st.session_state.companyProfileData["websiteurl"]
                 )
             else:
@@ -85,10 +85,10 @@ class App:
                 Industry = st.session_state.companyProfileData["PF1"],
                 NumEmployees=st.session_state.companyProfileData["PF2"],
                 BiggestGoal=st.session_state.companyProfileData["PF4"],
-                ClientInfoFromWebsite=""
+                ClientInfoFromWebsite="",
                 TimeFrame=st.session_state.companyProfileData["PF5"],
                 finalVerdict="",
-                areas=st.session_state.chosenAreas,
+                areas=st.session_state.chosenAreaObjects,
                 websiteurl = ""
             )
             st.session_state.areasoffocussubmitted = True
@@ -256,7 +256,21 @@ class App:
         if "surveyquestionscomplete" not in st.session_state:
             st.session_state.surveyquestionscomplete = False
         if not st.session_state.surveyquestionscomplete and st.session_state.profilequestionssubmitted and st.session_state.areasoffocussubmitted:
-            st.write(vars(st.session_state.companyProfileForm))
+            #st.write(vars(st.session_state.companyProfileForm))
+            if "currentquestion" not in st.session_state:
+                st.session_state.currentquestion = 0
+            if "currentsection" not in st.session_state:
+                st.session_state.currentsection = 0
+                
+            questions = st.session_state.chosenAreaObjects[st.session_state.currentsection].questions
+            questionKeys = questions.keys()
+            question = questions[st.session_state.currentquestion]
+            area = st.session_state.chosenAreaObjects[st.session_state.currentsection].name
+            if area is AreaType.BDAndSales:
+                questionanswers = list(ScoringCriteria.SalesandBusinessDevelopmentCriteria)
+                
+            
+                
 
 
     
