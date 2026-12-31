@@ -46,7 +46,6 @@ def AiInsightGeneration(
 
         for area in form.areas:
             if getattr(area, "name", "") not in handled_areas:
-                #area.AIquickWin = area.AIquickWin or "You should bla bla bla"
                 area.AIstatement = area.AIstatement or "Your AI statement goes here"
 
         form.QuickWins = form.QuickWins or "Your biggest AI opportunity goes here"
