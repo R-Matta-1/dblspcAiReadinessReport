@@ -11,6 +11,7 @@ from DefiningClasses import Area , AreaType , Form, test_form
 from pydantic import BaseModel , Field
 import os
 from dotenv import load_dotenv
+model = init_chat_model(model="gemma-4-31b-it" , model_provider = "google_genai")
 
 load_dotenv()
 
@@ -31,7 +32,7 @@ def GetCompanyPage(WebsiteURL:str ):
     except Exception as e:
         return {"error": str(e)}
 
-model = init_chat_model(model="gemma-4-31b-it" , model_provider = "google_genai")
+
 
 def GetCompanyInfo(WebsiteURL:str,  form: Form):
     """

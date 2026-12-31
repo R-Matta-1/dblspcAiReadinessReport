@@ -9,6 +9,7 @@ from langchain.tools import tool
 from langchain.chat_models import init_chat_model
 
 import DefiningClasses
+import AiTools
 
 def build_chat_model(provider: Optional[str] = None, model: Optional[str] = None) -> BaseChatModel:
     choice = (provider or os.getenv("LLM_PROVIDER", "gemini")).lower().strip()
@@ -23,18 +24,18 @@ def build_chat_model(provider: Optional[str] = None, model: Optional[str] = None
     )
 
 
+
 def AiInsightGeneration(
     form: Optional[DefiningClasses.Form] = None,
     name: str = "",
     instructions: str = "",
-    model: str = "",
     llm: Optional[BaseChatModel] = None,
 ):
     """
     Populate AI insights on a Form, or return an agent definition dict when form is None.
     """
     if form is not None:
-        active_llm = llm or build_chat_model(model=model or None)
+        active_llm = llm or build_chat_model(model=AiTools.model or None)
         run_bd_and_sales_agent(form, llm=active_llm)
         run_client_experience_agent(form, llm=active_llm)
 
