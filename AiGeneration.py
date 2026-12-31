@@ -88,15 +88,18 @@ def run_client_experience_agent(
     )
     
     #client experience agent chain
-    chain = client_experience | (llm or build_chat_model()).with_structured_output(ClientExperienceOutput) | parser
+    chain = client_experience | (llm or build_chat_model()).with_structured_output(ClientExperienceOutput)
     #client experience agent chain invocation
-    result: ClientExperienceOutput = chain.invoke({
-        # maybe we can put score and questions into a string named context, and put it in a dictionary called info?
-        # so when we call the chain.invoke, we can pass in {"info": context} instead of vairables score and questions separately?
-        # - marlee
-        "score": getattr(area, "score", 0),
-        "questions": getattr(area, "questions", getattr(area, "__dict__", {})),
-    })
+    score = getattr(area, "score", 0)
+    questions = getattr(area, "questions", getattr(area, "__dict__", {}))
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+        "score": score,
+        "questions": questions,
+    }
+
+    result: ClientExperienceOutput = chain.invoke({"info": info_payload})
 
     area.AIstatement = result.AIstatement
     area.AIquickWin = result.AIquickWin
