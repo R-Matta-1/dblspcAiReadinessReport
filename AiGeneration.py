@@ -42,6 +42,8 @@ def AiInsightGeneration(
         run_production_workflow_agent(form, llm=active_llm)
         run_data_and_governance_agent(form, llm=active_llm)
 
+        run_final_agent(form, llm=active_llm)
+
         handled_areas = {
             DefiningClasses.AreaType.BDAndSales.value,
             DefiningClasses.AreaType.ClientExperience.value,
@@ -342,4 +344,71 @@ def run_data_and_governance_agent(
 
 #----------- DATA AND GOVERNANCE (END) -----------
 
-  
+#----------- FINAL AGENT (START) -----------
+class finalAgentOutput(BaseModel):
+    QuickWins: str = Field(description="Realistic, achievable 30-day quick win with human review.")
+    finalVerdict: str = Field(description="Final AI readiness verdict for the business.")
+
+
+def run_final_agent(
+    form: DefiningClasses.Form, 
+    llm: Optional[BaseChatModel] = None,
+    ) -> Optional[finalAgentOutput]:
+    agent_outputs = []
+    for area in form.areas:
+        agent_outputs.append({
+            "name": getattr(area, "name", ""),
+            "score": getattr(area, "score", 0),
+            "AIstatement": getattr(area, "AIstatement", ""),
+            "strengths": getattr(area, "strengths", []),
+            "weaknesses": getattr(area, "weaknesses", []),
+            "reasoning": getattr(area, "reasoning", ""),
+        })
+    #final agent prompt template
+    final_agent = ChatPromptTemplate.from_template(
+        """
+        You are an expert in AI Efficiency as readiness. You will go through each category of a buisnesses' AI
+        readiness and provide a final verdict and realistic quick wins for the buisness.
+
+        The information from the previous agents and departmental scores will be provided to you here
+        <context>
+        {agent_outputs}
+        </context>
+
+        The companies information will be provided to you here
+        <context>
+        {info}
+        </context>
+
+        Your task 
+        - Quick Wins: Identify realistic improvements that can be achieved within 30 days,
+        give basic reccomendations on the weaknesses of each department. Provide a summary of quick wins and
+        explain how they will improve the overall readiness of each department and the overall readiness of the buisness.
+
+
+        - Final Verdict: Provide a summary of the overall AI readiness of the business,
+        summarize each depaartments AI readiness individually, include the scores of each department, 
+        explain the reasoning (strengths and weaknesses) behind the scores of each department, explain
+        how all of these together determine/define the buisness' overall AI readiness and give a final verdict
+        on the business' overall AI readiness.
+
+        Do not change any scores given to you, and do not make up any information. Base your conclusions
+        soley on the information provided to you. If information is missing, note that in your response.
+        Keep the verdict detailed but easy to understand for the busiess owner.
+        """
+    )
+
+    #final agent chain
+    chain = final_agent | (llm or build_chat_model()).with_structured_output(finalAgentOutput)
+    #final agent chain invocation
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+    }
+
+    result: finalAgentOutput = chain.invoke({"info": info_payload, "agent_outputs": agent_outputs})
+
+    form.QuickWins = result.QuickWins
+    form.finalVerdict = result.finalVerdict
+    return result
+#----------- FINAL AGENT (END) -----------
