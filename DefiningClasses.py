@@ -14,7 +14,7 @@ class Area(BaseModel):
     name: str
     score: int = 0
     AIstatement: str = "" # 2-3 sentences
-    AIquickWin: str = "" # 1-2 sentences
+#   AIquickWin: str = "" # 1-2 sentences
     questions: dict | None = None # {Question: Awnser }
     strengths: list[str] | None = None
     weaknesses: list[str] | None = None
