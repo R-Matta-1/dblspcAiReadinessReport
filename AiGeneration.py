@@ -112,6 +112,61 @@ def run_bd_and_sales_agent(
 
 #----------- BD AND SALES (END) -----------
 
+#----------- BACK OFFICE (START) -----------
+
+class BackOfficeOutput(BaseModel):
+    AIstatement: str = Field(description="AI readiness summary for Back Office.")
+    strengths: list[str] = Field(description="1-2 strengths of the area.")
+    weaknesses: list[str] = Field(description="1-2 weaknesses of the area.")
+    reasoning: str = Field(description="Explanation grounded in score and responses.")
+
+def run_back_office_agent(
+    form: DefiningClasses.Form,
+    llm: Optional[BaseChatModel] = None,
+) -> Optional[BackOfficeOutput]:
+    area = next(
+        (a for a in form.areas if getattr(a, "name", "") == "Back Office"),
+        None,
+    )
+    if area is None:
+        return None
+    #back office prompt template
+    back_office = ChatPromptTemplate.from_template(
+        """
+        You are an expert AI consultant evaluating a business's Back Office readiness.
+
+        - What good looks like: the business has clear, documented processes for finance, HR, and operations, and uses automation or AI to handle repetitive tasks.
+        - Exploring: Processes are inconsistent or undocumented. Recommend documenting key processes first before considering AI.
+        - Experimenting: Some processes are documented and some automation exists. Recommend expanding documentation and using AI to assist with repetitive tasks.
+        - Scaling: Most processes are documented and automated. Recommend integrating AI into workflows for efficiency and accuracy.
+        - Watch for: automating broken processes. Ensure processes are optimized before applying AI.
+
+        You will utilize this {info} to determine the business's Back Office readiness score.
+        """
+    )
+
+    #back office agent chain
+    chain = back_office | (llm or build_chat_model()).with_structured_output(BackOfficeOutput)
+    #back office agent chain invocation
+    score = getattr(area, "score", 0)
+    questions = getattr(area, "questions", getattr(area, "__dict__", {}))
+    info_payload = {
+        "company": getattr(form, "client_name", ""),
+        "industry": getattr(form, "Industry", ""),
+        "score": score,
+        "questions": questions,
+    }
+
+    result: BackOfficeOutput = chain.invoke({"info": info_payload})
+
+    area.AIstatement = result.AIstatement
+    area.strengths = result.strengths
+    area.weaknesses = result.weaknesses
+    area.reasoning = result.reasoning
+    return result
+
+#----------- BACK OFFICE (END) -----------
+
 #----------- Production and Workflow (START) -----------
 
 class ProductionWorkflowOutput(BaseModel):
@@ -140,6 +195,7 @@ def run_production_workflow_agent(
         - Experimenting: Some templates and automation exist, and a few people use AI on their own. Recommend turning individual AI use into shared, repeatable workflows: one prompt library the whole team uses, and one or two tasks moved fully to AI-assisted drafting with review. Start tracking time on the tasks being changed so results can be measured.
         - Scaling: AI is part of daily work. Recommend connecting tools so work passes between them without retyping, and automating multi-step workflows (intake to job to invoice) with people approving key steps.
         - Watch for: automating a broken process. If the steps are unclear or inconsistent, document and simplify before automating.
+
         You will utilize this {info} to determine the business's Production and Workflow readiness score.
         """
     )

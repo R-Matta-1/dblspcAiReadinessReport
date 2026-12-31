@@ -57,6 +57,20 @@ class FakeChatModel(BaseChatModel):
                     reasoning="Score of 80 with documented workflows and digital tracking aligns with Scaling.",
                 )
 
+            if schema is ai_gen.BackOfficeOutput or schema_name == "BackOfficeOutput":
+                return ai_gen.BackOfficeOutput(
+                    AIstatement=(
+                        "Back Office is in the Scaling band (90/100) with digital invoicing "
+                        "and centralized document storage ready for further workflow automation."
+                    ),
+                    strengths=[
+                        "Invoices are processed digitally",
+                        "Documents are stored centrally",
+                    ],
+                    weaknesses=["Repetitive administrative tasks are only partially automated"],
+                    reasoning="Score of 90 with digital systems and partial automation aligns with Scaling.",
+                )
+
             return ai_gen.ClientExperienceOutput(
                 AIstatement=(
                     "Client Experience is in the Experimenting band (45/100) "
@@ -121,7 +135,7 @@ def main() -> None:
     parser.add_argument("--fetch-web", action="store_true", help="Refresh ClientInfoFromWebsite from website_url.")
     parser.add_argument(
         "--area",
-        choices=["bd", "pw", "ce", "all"],
+        choices=["bd", "pw", "bo", "ce", "all"],
         default="all",
         help="Which agent function to run.",
     )
@@ -147,6 +161,10 @@ def main() -> None:
         ai_gen.run_production_workflow_agent(form, llm=llm)
         print("-" * 60)
         print_area_result(get_area(form, dc.AreaType.ProductionWorkflow), dc.AreaType.ProductionWorkflow.value)
+    elif args.area == "bo":
+        ai_gen.run_back_office_agent(form, llm=llm)
+        print("-" * 60)
+        print_area_result(get_area(form, dc.AreaType.BackOffice), dc.AreaType.BackOffice.value)
     elif args.area == "ce":
         ai_gen.run_client_experience_agent(form, llm=llm)
         print("-" * 60)
@@ -157,6 +175,7 @@ def main() -> None:
         for area_type in (
             dc.AreaType.BDAndSales,
             dc.AreaType.ProductionWorkflow,
+            dc.AreaType.BackOffice,
             dc.AreaType.ClientExperience,
         ):
             print("-" * 60)
