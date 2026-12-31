@@ -5,13 +5,14 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain.tools import tool
 from langchain.chat_models import init_chat_model
-
+import DefiningClasses
+from DefiningClasses import Area , AreaType , Form
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
-def GetCompanyPage(WebsiteURL:str):
+def GetCompanyPage(WebsiteURL:str ):
     try:
         response = requests.get(WebsiteURL)
         if response.status_code == 200:
@@ -29,7 +30,7 @@ def GetCompanyPage(WebsiteURL:str):
         return {"error": str(e)}
 
 
-def GetCompanyInfo(WebsiteURL:str):
+def GetCompanyInfo(WebsiteURL:str,  form:DefiningClasses.Form):
     """
     Extracts additional company information from a company's website.
 
@@ -51,11 +52,21 @@ def GetCompanyInfo(WebsiteURL:str):
     """
     Context = GetCompanyPage(WebsiteURL)
     
+    if "error" in Context:
+        Context =  f"""Error fetching company page: {Context['error']} Note in your response that the company page could not be retrieved.
+    Keep in mind that scraping tools could have been banned and sermise information from the buisness through their name and other information
+    """
+    
     prompt = ChatPromptTemplate.from_template(
     """you are a tool to extract company information from a website,
-    the following context is provided:
+    the following is the extracted company page content:
+    ``` 
     {info} 
-     The user already has the client name, industry, num employees, 
+    ```
+     The user already has the client name, industry, num employees, which is available here
+     ```
+     {existing_info}
+     ```
      extract any additional relevant information you can find and present it concisely.
      """)
      
@@ -64,12 +75,39 @@ def GetCompanyInfo(WebsiteURL:str):
 
     chain = prompt | model | parser
 
-    result = chain.invoke({"info": Context})
+    result = chain.invoke({"info": Context, "existing_info": f"Client Name: {form.client_name}\nIndustry: {form.industry}\nNumber of Employees: {form.num_employees}" })
 
     return result
 
+# %%
+
+# Gets a form and   Returns a custom area
+def GenerateCustomArea(form:Form):
+    
+    quesitons = dict()
+    # The part where the AI genereated the questions
+    
+    for i in range(4):
+        quesitons[f"Question {i+1}"] = {
+            "How do you run your company?": {
+                "I do bad things in company": 0,
+                "I do mid things in my company": 1,
+                "I do minda things in my company": 2,
+                "I do good things in my company": 3   }
+        }
+    
+    
+    return Area(
+        name=AreaType.CustomArea,
+        score=0,
+        AIstatement="",
+        questions=quesitons,
+        questionAwnser={}
+    )
+    
+
+print(GenerateCustomArea(test_form))
 
 
-
-print("something is happening")
-print(GetCompanyInfo("https://dblspc.com"))
+#print(GetCompanyInfo("https://dblspc.com"))
+# %%
