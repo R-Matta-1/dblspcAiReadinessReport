@@ -11,9 +11,10 @@ from DefiningClasses import Area , AreaType , Form, test_form
 from pydantic import BaseModel , Field
 import os
 from dotenv import load_dotenv
-model = init_chat_model(model="gemma-4-31b-it" , model_provider = "google_genai")
 
 load_dotenv()
+model = init_chat_model(model="gemma-4-31b-it" , model_provider = "google_genai")
+
 
 def GetCompanyPage(WebsiteURL:str ):
     try:
