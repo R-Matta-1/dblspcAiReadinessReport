@@ -43,6 +43,20 @@ class FakeChatModel(BaseChatModel):
                     reasoning="Score of 65 with partial centralization and manual follow-ups fits Experimenting.",
                 )
 
+            if schema is ai_gen.ProductionWorkflowOutput or schema_name == "ProductionWorkflowOutput":
+                return ai_gen.ProductionWorkflowOutput(
+                    AIstatement=(
+                        "Production and Workflow is in the Scaling band (80/100) "
+                        "with documented processes and digital metrics tracking."
+                    ),
+                    strengths=[
+                        "Production workflows are documented",
+                        "Production metrics are tracked digitally",
+                    ],
+                    weaknesses=["Scheduling is only partially automated"],
+                    reasoning="Score of 80 with documented workflows and digital tracking aligns with Scaling.",
+                )
+
             return ai_gen.ClientExperienceOutput(
                 AIstatement=(
                     "Client Experience is in the Experimenting band (45/100) "
@@ -96,11 +110,21 @@ def print_area_result(area: Optional[dc.Area], expected_name: str) -> None:
     print(f"  Reasoning : {area.reasoning}")
 
 
+def get_area(form: dc.Form, area_type: dc.AreaType) -> Optional[dc.Area]:
+    return next((a for a in form.areas if a.name == area_type.value), None)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run AiInsightGeneration against DefiningClasses.test_form.")
+    parser = argparse.ArgumentParser(description="Run AI insight generation against DefiningClasses.test_form.")
     parser.add_argument("--fake", action="store_true", help="Use offline FakeChatModel instead of Gemma.")
     parser.add_argument("--model", default=None, help="Override model ID (default: gemma-4-31b-it).")
     parser.add_argument("--fetch-web", action="store_true", help="Refresh ClientInfoFromWebsite from website_url.")
+    parser.add_argument(
+        "--area",
+        choices=["bd", "pw", "ce", "all"],
+        default="all",
+        help="Which agent function to run.",
+    )
     args = parser.parse_args()
 
     form = copy.deepcopy(dc.test_form)
@@ -112,24 +136,31 @@ def main() -> None:
         llm = build_gemma_model(args.model)
         maybe_enrich_website_info(form, fetch_web=args.fetch_web)
 
-    updated = ai_gen.AiInsightGeneration(form=form, llm=llm)
-    assert updated is form
-
-    bd = next(
-        (a for a in updated.areas if a.name == dc.AreaType.BDAndSales.value),
-        None,
-    )
-    ce = next(
-        (a for a in updated.areas if a.name == dc.AreaType.ClientExperience.value),
-        None,
-    )
-
-    print(f"Client     : {updated.client_name} ({updated.Industry}, {updated.NumEmployees} employees)")
+    print(f"Client     : {form.client_name} ({form.Industry}, {form.NumEmployees} employees)")
     print(f"Model      : {'FakeChatModel' if args.fake else (args.model or os.getenv('LLM_MODEL'))}")
-    print("-" * 60)
-    print_area_result(bd, dc.AreaType.BDAndSales.value)
-    print("-" * 60)
-    print_area_result(ce, dc.AreaType.ClientExperience.value)
+
+    if args.area == "bd":
+        ai_gen.run_bd_and_sales_agent(form, llm=llm)
+        print("-" * 60)
+        print_area_result(get_area(form, dc.AreaType.BDAndSales), dc.AreaType.BDAndSales.value)
+    elif args.area == "pw":
+        ai_gen.run_production_workflow_agent(form, llm=llm)
+        print("-" * 60)
+        print_area_result(get_area(form, dc.AreaType.ProductionWorkflow), dc.AreaType.ProductionWorkflow.value)
+    elif args.area == "ce":
+        ai_gen.run_client_experience_agent(form, llm=llm)
+        print("-" * 60)
+        print_area_result(get_area(form, dc.AreaType.ClientExperience), dc.AreaType.ClientExperience.value)
+    else:
+        updated = ai_gen.AiInsightGeneration(form=form, llm=llm)
+        assert updated is form
+        for area_type in (
+            dc.AreaType.BDAndSales,
+            dc.AreaType.ProductionWorkflow,
+            dc.AreaType.ClientExperience,
+        ):
+            print("-" * 60)
+            print_area_result(get_area(updated, area_type), area_type.value)
 
 
 if __name__ == "__main__":
