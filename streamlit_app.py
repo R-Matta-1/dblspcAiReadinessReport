@@ -89,7 +89,7 @@ class App:
                 TimeFrame=st.session_state.companyProfileData["PF5"],
                 finalVerdict="",
                 areas=st.session_state.chosenAreaObjects,
-                websiteurl = ""
+                website_url = ""
             )
             st.session_state.areasoffocussubmitted = True
     
@@ -261,14 +261,46 @@ class App:
                 st.session_state.currentquestion = 0
             if "currentsection" not in st.session_state:
                 st.session_state.currentsection = 0
-                
+            if "SBDAnswerList" not in st.session_state:
+                st.session_state.SBDAnswerList = []
+            if "PWAnswerList" not in st.session_state:
+                st.session_state.PWAnswerList = []
+            if "CEAnswerList" not in st.session_state:
+                st.session_state.CEAnswerList = []
+            if "BOAnswerList" not in st.session_state:
+                st.session_state.BOAnswerList = []
+            if "DGAnswerList" not in st.session_state:
+                st.session_state.DGAnswerList = []
             questions = st.session_state.chosenAreaObjects[st.session_state.currentsection].questions
-            questionKeys = questions.keys()
-            question = questions[st.session_state.currentquestion]
+            questionKeys = list(questions.keys())
+            question = questionKeys[st.session_state.currentquestion]
             area = st.session_state.chosenAreaObjects[st.session_state.currentsection].name
-            if area is AreaType.BDAndSales:
-                questionanswers = list(ScoringCriteria.SalesandBusinessDevelopmentCriteria)
+            st.write(area)
+            if area is AreaType.BDAndSales.value:
+                criteria = list(ScoringCriteria.SalesandBusinessDevelopmentCriteria.values())
+                questionanswers = list(criteria[st.session_state.currentquestion].keys())
                 
+            elif area == AreaType.ProductionWorkflow.value:
+                criteria = list(ScoringCriteria.ProductionAndWorkflowCriteria.values())
+                questionanswers = list(criteria[st.session_state.currentquestion].keys())
+
+            elif area == AreaType.ClientExperience.value:
+                criteria = list(ScoringCriteria.ClientExperienceCriteria.values())
+                questionanswers = list(criteria[st.session_state.currentquestion].keys())
+
+            elif area == AreaType.BackOffice.value:
+                criteria = list(ScoringCriteria.BackOfficeCriteria.values())
+                questionanswers = list(criteria[st.session_state.currentquestion].keys())
+
+            elif area == AreaType.DataAndGovernance.value:
+                criteria = list(ScoringCriteria.DataAndGovernanceCriteria.values())
+                questionanswers = list(criteria[st.session_state.currentquestion].keys())
+
+            choice = st.radio(
+                question,
+                questionanswers,
+                horizontal=True
+            )
             
                 
 
