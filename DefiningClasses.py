@@ -35,7 +35,7 @@ class Form(BaseModel):
     ClientInfoFromWebsite: str
     AIquickWin: str = "" # 
     Industry: str
-    NumEmployees: int
+    NumEmployees: str
     QuickWins: list[str] = []
     BiggestGoal: str
     TimeFrame: str
@@ -54,7 +54,7 @@ test_form = Form(
     website_url="https://www.example.com",
     ClientInfoFromWebsite="Sample client info from website",
     Industry="Manufacturing",
-    NumEmployees=42,
+    NumEmployees="42",
     QuickWins=["Improve operational efficiency and reduce administrative overhead.", "some other thing"],
     BiggestGoal = "Profits",
     TimeFrame="6 months",
