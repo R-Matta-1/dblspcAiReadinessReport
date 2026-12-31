@@ -28,8 +28,6 @@ class Area(BaseModel):
         self.strengths = self.strengths or []
         self.weaknesses = self.weaknesses or []
 
-
-
 class Form(BaseModel):
     report_date: str
     client_name: str
