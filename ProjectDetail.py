@@ -2,7 +2,7 @@ import DefiningClasses
 from DefiningClasses import AreaType
 
 Playbooks = {
-    DefiningClasses.AreaType.BDAndSales: """
+    DefiningClasses.AreaType.BDAndSales.value: """
 ## Sales and Business Development
 
 **What good looks like:** every lead is captured in one place, followed up on time, and prioritized by fit, so the owner isn't the bottleneck for growth.
@@ -34,7 +34,7 @@ Where appropriate, consider recommendations such as:
 
 """,
 
-    DefiningClasses.AreaType.ProductionWorkflow: """
+    DefiningClasses.AreaType.ProductionWorkflow.value: """
 ## Production and Workflow
 
 **What good looks like:** the team's core work is written down, repetitive tasks are handled by templates, automation, or AI, and people spend their time on work that needs judgment.
@@ -67,7 +67,7 @@ Where appropriate, consider recommendations such as:
 
 """,
 
-    DefiningClasses.AreaType.ClientExperience: """
+    DefiningClasses.AreaType.ClientExperience.value: """
 ## Client Experience
 
 **What good looks like:** clients get timely answers and updates without chasing one specific person, and the business hears what clients think.
@@ -100,7 +100,7 @@ Where appropriate, consider recommendations such as:
 
 """,
 
-    DefiningClasses.AreaType.BackOffice: """
+    DefiningClasses.AreaType.BackOffice.value: """
 ## Back Office
 
 **What good looks like:** invoicing, scheduling, finances, and onboarding run on connected software with little retyping.
@@ -133,7 +133,7 @@ Where appropriate, consider recommendations such as:
 
 """,
 
-    DefiningClasses.AreaType.DataAndGovernance: """
+    DefiningClasses.AreaType.DataAndGovernance.value: """
 ## Data and Governance
 
 **What good looks like:** the team knows which AI tools are approved, what information must never go into them, where business data lives, and who makes technology decisions.
@@ -170,7 +170,7 @@ For businesses handling regulated or sensitive information, recommend confirming
 
 """,
 
-    DefiningClasses.AreaType.CustomArea: """
+    DefiningClasses.AreaType.CustomArea.value: """
 ## Custom Area
 
 This area is dynamically generated for the individual business and does not have predefined playbook guidance.
