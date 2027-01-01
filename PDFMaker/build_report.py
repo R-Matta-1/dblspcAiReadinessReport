@@ -27,22 +27,36 @@ def Generate_html_report(form: DefiningClasses.Form):
     )
     env.globals["bar_uri"] = bar_uri   # lets the template call bar_uri(score)
 
-    template = env.get_template("Template.html")    
-    html = template.render(
-        client_name=form.client_name,
-        report_date=form.report_date,
-        areas=form.areas,
-        finalVerdict=form.finalVerdict,
-        QuickWins=form.QuickWins
-    )
+    template = env.get_template("Template.html")  
     
-    clean_html = bleach.clean(
-    html,
-    tags=["p", "b", "i", "em", "strong"],
+    # Sanitizing everything! 
+    form.client_name = bleach.clean(
+    form.client_name,
+    tags=["p", "b", "i", "em", "strong", "h1", "h3", "li", "span", "table", "tr", "td"],
     strip=True
-)
+    )    
+    
+    form.report_date = bleach.clean(
+        form.report_date,
+        tags=["p", "b", "i", "em", "strong", "h1", "h3", "li", "span", "table", "tr", "td"],
+        strip=True
+        )    
+        
+      
+    html = template.render(
+    client_name=form.client_name,
+    report_date=form.report_date,
+    industry=form.Industry,
+    num_employees=form.NumEmployees,
+    biggest_goal=form.BiggestGoal,
+    time_frame=form.TimeFrame,
+    final_verdict=form.finalVerdict,
+    quick_wins=form.QuickWins,
+    areas=form.areas
+    )
 
-    return clean_html
+
+    return html
 
 
 def RenderToPDF(html):

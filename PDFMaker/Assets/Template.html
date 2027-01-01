@@ -3,37 +3,53 @@
   <head>
     <meta charset="utf-8" />
     <title>AI Readiness Assessment: {{ client_name }}</title>
+
     <style>
       @page {
         size: letter;
-        margin: 0px;
+        margin: 16pt 18pt 14pt 18pt;
       }
+
       body {
         font-family: Helvetica;
-        font-size: 9.5pt;
-        line-height: 1.3;
-        color: #1c1428;
+        font-size: 10pt;
+        line-height: 1.15;
+        color: #282233;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Brand colors */
+      .purple {
+        color: #331a69;
+      }
+
+      .pink {
+        color: #f7647d;
       }
 
       /* Header */
-      h1 {
-        font-size: 20pt;
-        color: #ffffff;
-        margin: 0;
+      .header {
+        width: 100%;
+        margin-bottom: 5pt;
       }
 
-      h3 {
-        font-size: 12pt;
-        margin: 0;
+      .header td {
+        vertical-align: middle;
       }
 
-      /* Hero section */
+      .header-date {
+        text-align: right;
+        font-size: 8pt;
+        color: #625b6b;
+      }
+
+      /* Executive summary */
       .hero {
         background-color: #331a69;
         color: #ffffff;
-        padding: 5pt 20pt;
+        padding: 10pt 13pt;
       }
-
       .verdict {
         display: inline-block;
         padding: 6px 16px;
@@ -44,106 +60,192 @@
         background: #ea516b;
       }
 
+      .hero h1 {
+        font-size: 18pt;
+        margin: 0 0 3pt 0;
+        color: #ffffff;
+      }
+
+      .prepared {
+        font-size: 8pt;
+        color: #e8e0f2;
+        margin: 0 0 8pt 0;
+      }
+
+      .section-label {
+        font-size: 8pt;
+        font-weight: bold;
+        color: #ffd6a0;
+        margin: 5pt 0 3pt 0;
+      }
+
+      .verdict-text {
+        font-size: 9pt;
+        line-height: 1.2;
+        color: #ffffff;
+        margin: 0;
+      }
+
       /* Quick wins */
+      .wins {
+        width: 100%;
+        font-size: 9pt;
+        margin-top: 2pt;
+      }
+
       .win-item {
         background-color: #f3eff9;
-        border-left: 3pt solid #f7647d;
-        padding: 2pt 4pt;
-        margin-bottom: 3pt;
         color: #331a69;
+        font-size: 7.5pt;
+        padding: 3pt 5pt;
+        border-left: 3pt solid #f7647d;
       }
 
       .win-number {
-        background-color: #f7647d;
-        color: #ffffff;
         font-weight: bold;
-        font-size: 11pt;
-        width: 19pt;
-        height: 19pt;
+        color: #f7647d;
+        width: 17pt;
         text-align: center;
-        line-height: 19pt;
-        margin-right: 8pt;
       }
 
-      /* Assessment areas */
+      /* Brand divider */
+      .brand-divider {
+        width: 100%;
+        height: 4pt;
+        margin: 0 0 5pt 0;
+        background-color: #8b4aa8;
+      }
+
+      /* Assessment sections */
       .area {
-        padding: 5pt 20pt 5pt 8pt;
-        border-bottom: 0.75pt solid #d9d6de;
+        width: 100%;
+        border-bottom: 0.6pt solid #d9d6de;
+        padding: 4pt 0 5pt 0;
+        page-break-inside: avoid;
+      }
+
+      .area-header {
+        width: 100%;
+      }
+
+      .area-name {
+        font-size: 12pt;
+        font-weight: bold;
+        color: #331a69;
+        margin: 0;
       }
 
       .score {
         text-align: right;
+        font-size: 12pt;
+        font-weight: bold;
         color: #8b4aa8;
-        font-size: 13pt;
+        white-space: nowrap;
+      }
+
+      /* Progress bar */
+      .progress-track {
+        width: 100%;
+        height: 3pt;
+        background-color: #e5e1e9;
+        margin: 3pt 0 4pt 0;
       }
 
       /* AI analysis */
       .area-statement {
-        font-family: Helvetica;
-        font-size: 12pt;
-        line-height: 1.4;
-        color: #51495c;
-        padding: 6pt 10pt;
-        margin-top: 5pt;
         background-color: #f7f5fa;
-        border-left: 2.5pt solid #8b4aa8;
+        border-left: 2pt solid #8b4aa8;
+        padding: 4pt 7pt;
+        font-size: 10pt;
+        line-height: 1.15;
+        color: #51495c;
+      }
+
+      /* Keep sections together */
+      .area-table {
+        width: 100%;
+        page-break-inside: avoid;
       }
     </style>
   </head>
+
   <body>
-    <table width="100%" cellpadding="0" cellspacing="0">
+    <!-- Header -->
+    <table class="header">
       <tr>
-        <td style="padding: 3pt 20pt">
-          <img src="PDFMaker/Assets/logo.svg" height="25" />
+        <td>
+          <img src="PDFMaker/Assets/logo.svg" height="23" />
         </td>
-        <td align="right" style="padding: 3pt 20pt">{{ report_date }}</td>
+        <td class="header-date">{{ report_date }}</td>
       </tr>
     </table>
 
-    <table width="100%">
+    <!-- Executive Summary -->
+    <table width="100%" cellpadding="0" cellspacing="0">
       <tr>
         <td class="hero">
           <h1>AI <span class="pink">Readiness</span> Assessment</h1>
-          <p>Prepared for <b>{{ client_name }}</b></p>
 
-          <p class="verdict"><b>Final verdict: </b></p>
-          <p>{{ finalVerdict }}</p>
+          <p class="prepared">Prepared for <b>{{ client_name }}</b></p>
 
-          <p class="verdict"><b>Biggest AI Opportunity: </b></p>
-          {% for Win in QuickWins %}
-          <li class="win-item">
-            <span class="win-number">{{ loop.index }}</span>
-            <span style="line-height: 1.5">{{ Win }}</span>
-          </li>
-          {% endfor %}
+          <p class="section-label">FINAL VERDICT</p>
+
+          <p class="verdict-text">{{ final_verdict }}</p>
+
+          <p class="section-label">BIGGEST AI OPPORTUNITIES</p>
+
+          <table class="wins" cellpadding="0" cellspacing="2">
+            {% for win in quick_wins %}
+            <tr>
+              <td class="win-item" width="100%">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td class="win-number">{{ loop.index }}.</td>
+                    <td>{{ win }}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            {% endfor %}
+          </table>
         </td>
       </tr>
     </table>
-    <div><img src="{{ bar_uri() }}" width="720" height="7" /></div>
 
+    <!-- Divider -->
+    <div class="brand-divider"></div>
+
+    <!-- Assessment Areas -->
     {% for area in areas %}
-    <div class="area">
-      <table width="100%" cellpadding="0" cellspacing="0">
-        <tr>
-          <td width="80%">
-            <h3>{{ area.name }}</h3>
-          </td>
-          <td width="20%" class="score">
-            <b>{{ area.score }}/100</b>
-          </td>
-        </tr>
-      </table>
 
-      <div>
-        <img src="{{ bar_uri(area.score) }}" width="720" height="5" />
-      </div>
+    <table class="area-table area" width="100%" cellpadding="0" cellspacing="0">
+      <tr class="area-header">
+        <td width="85%">
+          <p class="area-name">{{ area.name }}</p>
+        </td>
 
-      <table width="100%" cellpadding="0" cellspacing="0">
-        <tr>
-          <td class="area-statement">{{ area.AIstatement }}</td>
-        </tr>
-      </table>
-    </div>
+        <td width="15%" class="score">{{ area.score }}/100</td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <table class="progress-track" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="{{ area.score }}%" height="3" bgcolor="#F7647D"></td>
+
+              <td bgcolor="#E5E1E9"></td>
+            </tr>
+          </table>
+
+          <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td class="area-statement">{{ area.AIstatement }}</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+
     {% endfor %}
   </body>
 </html>
