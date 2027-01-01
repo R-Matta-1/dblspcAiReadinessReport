@@ -27,8 +27,6 @@ def build_chat_model(provider: Optional[str] = None, model: Optional[str] = None
 
 def AiInsightGeneration(
     form: Optional[DefiningClasses.Form] = None,
-    name: str = "",
-    instructions: str = "",
     llm: Optional[BaseChatModel] = None,
 ):
     """
@@ -60,11 +58,7 @@ def AiInsightGeneration(
         form.finalVerdict = form.finalVerdict or "Your final AI readiness verdict goes here"
         return form
 
-    return {
-        "name": name,
-        "instructions": instructions,
-        "model": model,
-    }
+    return form
 #----------- BD AND SALES (START) -----------
 
 class BDAndSalesOutput(BaseModel):
