@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as _dt
+import bleach
 import pathlib
 import subprocess
 import sys
@@ -15,13 +16,14 @@ from PDFMaker.Assets.gradients import bar_uri
 
 # inside Generate_html_report, after creating env
 
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader , select_autoescape
 
 
 
 def Generate_html_report(form: DefiningClasses.Form):
     env = Environment(
-      loader=FileSystemLoader("PDFMaker/Assets")
+      loader=FileSystemLoader("PDFMaker/Assets"),
+      autoescape=select_autoescape(["html", "xml"])
     )
     env.globals["bar_uri"] = bar_uri   # lets the template call bar_uri(score)
 
@@ -33,7 +35,14 @@ def Generate_html_report(form: DefiningClasses.Form):
         finalVerdict=form.finalVerdict,
         QuickWins=form.QuickWins
     )
-    return html
+    
+    clean_html = bleach.clean(
+    html,
+    tags=["p", "b", "i", "em", "strong"],
+    strip=True
+)
+
+    return clean_html
 
 
 def RenderToPDF(html):
@@ -41,10 +50,14 @@ def RenderToPDF(html):
         pisa.CreatePDF(html, dest=pdf_file)
 
 def GenerateReport(form: DefiningClasses.Form):
-    AiGeneration.AiInsightGeneration(form)
+    form = AiGeneration.AiInsightGeneration(form)
     html = Generate_html_report(form)
     RenderToPDF(html)
     return "output.pdf"
 
-RenderToPDF(Generate_html_report(DefiningClasses.test_form))
+
+if __name__ == "__main__":
+    RenderToPDF(Generate_html_report(DefiningClasses.test_form))
+    
+    
     
