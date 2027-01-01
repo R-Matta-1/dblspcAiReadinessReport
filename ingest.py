@@ -1,12 +1,13 @@
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_openai import OpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
 
 import re
 import settings
-
+import DefiningClasses
+import AiTools 
 
 
 
@@ -61,7 +62,7 @@ def build_store():
     chunks = chunk_documents(load_documents())
     return Chroma.from_documents(
         documents=chunks,
-        embedding = OpenAIEmbeddings(model=settings.EMBED_MODEL),
+        embedding = GoogleGenerativeAIEmbeddings(model=settings.EMBED_MODEL),
         ids=[chunk.metadata["id"] for chunk in chunks],
         collection_name = COLLECTION,
         persist_directory=settings.CHROMA_DIR,
@@ -69,7 +70,7 @@ def build_store():
 def open_store():
     return Chroma(
            collection_name=COLLECTION,
-           embedding_function=OpenAIEmbeddings(model=settings.EMBED_MODEL),
+           embedding_function=GoogleGenerativeAIEmbeddings(model=settings.EMBED_MODEL),
            persist_directory=settings.CHROMA_DIR,
            collection_configuration=COSINE)
 
